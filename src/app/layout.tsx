@@ -98,6 +98,20 @@ export default function RootLayout({
       <head>
         <link rel="icon" type="image/png" href="/favicon.png" />
         <link rel="apple-touch-icon" href="/favicon.png" />
+        <link 
+          rel="preload"
+          href="/fonts/Posterama2001-Regular.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link 
+          rel="preload"
+          href="/fonts/Posterama2001-Light.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <meta name="theme-color" content="#7e1a56" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script
@@ -125,7 +139,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         <Header />
-        <main className="pt-30 sm:pt-24 min-h-screen">{children}</main>
+        <main className="pt-30 sm:pt-18 ">{children}</main>
         <Footer />
       </body>
     </html>

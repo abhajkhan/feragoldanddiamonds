@@ -10,7 +10,7 @@ import {
 
 export default function Footer() {
   return (
-    <footer className="bg-gray-100 text-gray-700 text-center px-4 py-6 mt-8 border-t border-gray-200">
+    <footer className="bg-gray-100 text-gray-700 text-center px-4 py-6 border-t border-gray-200">
         <div className="max-w-2xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-sm sm:text-base">
             <span className="block font-semibold">{BUSINESS_NAME.toUpperCase()}</span>
