@@ -2,7 +2,8 @@
 
 import React from 'react';
 import { Star, MapPin, Phone, MessageCircle, Crown, Sparkles, Award, Shield } from 'lucide-react';
-import { FULL_ADDRESS, PRIMARY_PHONE, WHATSAPP_URL } from '../constants';
+import { FULL_ADDRESS, PRIMARY_PHONE, WHATSAPP_URL, GMAP_URL } from '../constants';
+import Link from 'next/link';
 
 const Home: React.FC = () => {
   return (
@@ -10,10 +11,10 @@ const Home: React.FC = () => {
       {/* Hero Section */}
       <section className="relative sm:h-screen flex items-center justify-center overflow-hidden" style={{height:"87vh"}}>
         <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat pointer-events-none"
           style={{ backgroundImage: "url('/logo-dark.png')" }}
         >
-          <div className="absolute inset-0 bg-primary bg-opacity-40"></div>
+          <div className="absolute inset-0 bg-primary bg-opacity-40 pointer-events-none"></div>
         </div>
         
         <div className="relative z-10 text-center text-white px-6">
@@ -29,12 +30,12 @@ const Home: React.FC = () => {
             Where Elegance Meets Tradition
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-black text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-opacity-90 hover:scale-105 transition-all duration-300 shadow-lg">
-              Visit Our Store
-            </button>
-            <button className="bg-yellow-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-yellow-700 hover:scale-105 transition-all duration-300 shadow-lg">
+            <Link href="/collections" className="bg-black text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-opacity-90 hover:scale-105 active:scale-95 active:bg-opacity-80 focus:scale-105 focus:ring-2 focus:ring-yellow-400 transition-all duration-200 shadow-lg">
+              Explore Our Collections
+            </Link>
+            <a href={GMAP_URL} target="_blank" rel="noopener noreferrer" className="bg-yellow-600 text-white px-8 py-4 rounded-xl text-lg font-semibold hover:bg-yellow-700 hover:scale-105 active:scale-95 active:bg-yellow-800 focus:scale-105 focus:ring-2 focus:ring-yellow-400 transition-all duration-200 shadow-lg">
               Get Directions
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -91,37 +92,37 @@ const Home: React.FC = () => {
             Our Masterpieces
           </h2>
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="relative group overflow-hidden rounded-xl shadow-lg">
+            <div className="relative group overflow-hidden rounded-xl shadow-lg transition-transform duration-200 active:scale-95 focus-within:scale-105">
               <div className="h-64 bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center">
-                <div className="flex flex-col items-center justify-center text-center h-full w-full transition-opacity duration-300 group-hover:opacity-0">
+                <div className="flex flex-col items-center justify-center text-center h-full w-full transition-opacity duration-300 group-hover:opacity-0 group-active:opacity-0 group-focus-within:opacity-0">
                   <Crown className="h-16 w-16 mx-auto mb-4 text-white drop-shadow-lg" />
                   <h3 className="text-xl font-semibold text-white drop-shadow-lg">Traditional Gold</h3>
                 </div>
-                <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-90 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <p className="text-lg font-semibold text-white drop-shadow-lg">View Collection</p>
-                </div>
+                <Link href="/collections?type=traditional" className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-90 opacity-0 group-hover:opacity-100 group-active:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300">
+                  <span className="text-lg font-semibold text-white drop-shadow-lg">View Collection</span>
+                </Link>
               </div>
             </div>
-            <div className="relative group overflow-hidden rounded-xl shadow-lg">
+            <div className="relative group overflow-hidden rounded-xl shadow-lg transition-transform duration-200 active:scale-95 focus-within:scale-105">
               <div className="h-64 bg-gradient-to-br from-purple-400 to-pink-600 flex items-center justify-center">
-                <div className="flex flex-col items-center justify-center text-center h-full w-full transition-opacity duration-300 group-hover:opacity-0">
+                <div className="flex flex-col items-center justify-center text-center h-full w-full transition-opacity duration-300 group-hover:opacity-0 group-active:opacity-0 group-focus-within:opacity-0">
                   <Sparkles className="h-16 w-16 mx-auto mb-4 text-white drop-shadow-lg" />
                   <h3 className="text-xl font-semibold text-white drop-shadow-lg">Diamond Jewelry</h3>
                 </div>
-                <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-90 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <p className="text-lg font-semibold text-white drop-shadow-lg">View Collection</p>
-                </div>
+                <Link href="/collections?type=diamond" className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-90 opacity-0 group-hover:opacity-100 group-active:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300">
+                  <span className="text-lg font-semibold text-white drop-shadow-lg">View Collection</span>
+                </Link>
               </div>
             </div>
-            <div className="relative group overflow-hidden rounded-xl shadow-lg">
+            <div className="relative group overflow-hidden rounded-xl shadow-lg transition-transform duration-200 active:scale-95 focus-within:scale-105">
               <div className="h-64 bg-gradient-to-br from-rose-400 to-red-600 flex items-center justify-center">
-                <div className="flex flex-col items-center justify-center text-center h-full w-full transition-opacity duration-300 group-hover:opacity-0">
+                <div className="flex flex-col items-center justify-center text-center h-full w-full transition-opacity duration-300 group-hover:opacity-0 group-active:opacity-0 group-focus-within:opacity-0">
                   <Award className="h-16 w-16 mx-auto mb-4 text-white drop-shadow-lg" />
                   <h3 className="text-xl font-semibold text-white drop-shadow-lg">Modern Elegance</h3>
                 </div>
-                <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-90 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <p className="text-lg font-semibold text-white drop-shadow-lg">View Collection</p>
-                </div>
+                <Link href="/collections?type=modern" className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-90 opacity-0 group-hover:opacity-100 group-active:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300">
+                  <span className="text-lg font-semibold text-white drop-shadow-lg">View Collection</span>
+                </Link>
               </div>
             </div>
           </div>

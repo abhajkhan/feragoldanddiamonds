@@ -61,3 +61,28 @@ export const GEO_COORDINATES = {
   latitude: "9.6869",
   longitude: "76.7789"
 };
+
+// Collection Data (edit image filenames as needed)
+export const COLLECTIONS = [
+  {
+    name: "Bridal Collections",
+    image: "/collections/bridal.jpg",
+    type: "bridal",
+  },
+  {
+    name: "Diamond Jewelry",
+    image: "/collections/diamond.jpg",
+    type: "diamond",
+  },
+  {
+    name: "Modern Elegance",
+    image: "/collections/modern.jpg",
+    type: "modern",
+  },
+  {
+    name: "Traditional Gold",
+    image: "/collections/traditional.jpg",
+    type: "traditional",
+  },
+  // Add more collections as needed
+];
