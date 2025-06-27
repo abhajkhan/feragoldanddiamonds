@@ -4,6 +4,7 @@ import React from 'react';
 import { Star, MapPin, Phone, MessageCircle, Crown, Sparkles, Award, Shield } from 'lucide-react';
 import { FULL_ADDRESS, PRIMARY_PHONE, WHATSAPP_URL, GMAP_URL } from '../constants';
 import Link from 'next/link';
+import Image from "next/image";
 
 const Home: React.FC = () => {
   return (
@@ -18,10 +19,13 @@ const Home: React.FC = () => {
         </div>
         
         <div className="relative z-10 text-center text-white px-6">
-          <img 
+          <Image 
             src="/favicon.png" 
             alt="FERA Logo" 
             className="mx-auto mb-8 h-32 w-auto"
+            width={128}
+            height={128}
+            priority
           />
           <h1 id="business-name" className="text-5xl md:text-7xl font-bold mb-4 tracking-wide">
             FERA Gold & Diamonds
