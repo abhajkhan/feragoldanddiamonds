@@ -62,27 +62,20 @@ export const GEO_COORDINATES = {
   longitude: "76.7789"
 };
 
+// Type for a collection item
+export type Collection = {
+  name: string;
+  image: string;
+  type: string;
+};
+
 // Collection Data (edit image filenames as needed)
-export const COLLECTIONS = [
-  {
-    name: "Bridal Collections",
-    image: "/collections/bridal.jpg",
-    type: "bridal",
-  },
-  {
-    name: "Diamond Jewelry",
-    image: "/collections/diamond.jpg",
-    type: "diamond",
-  },
-  {
-    name: "Modern Elegance",
-    image: "/collections/modern.jpg",
-    type: "modern",
-  },
-  {
-    name: "Traditional Gold",
-    image: "/collections/traditional.jpg",
-    type: "traditional",
-  },
+export const COLLECTIONS: Collection[] = [
+  // {
+  //   name: "Bridal Collections",
+  //   image: "/collections/bridal.jpg",
+  //   type: "bridal",
+  // },
+  
   // Add more collections as needed
 ];

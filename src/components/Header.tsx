@@ -7,7 +7,7 @@ export default function Header() {
         <img src="/logo-only-light.png" alt="FERA Logo" className="h-14 w-auto sm:h-14" />
         <img src="/text-only-light.png" alt="FERA Gold & Diamonds" className="h-12 w-auto sm:block" />
       </Link>
-      <Link href="/contact-us" className="w-full sm:w-auto text-center text-white font-semibold px-4 py-2 rounded shadow hover:scale-105 transition-transform duration-200 bg-primary">Contact Us</Link>
+      <Link href="/contact-us" className="w-full sm:w-auto text-center text-white font-semibold px-4 py-2 rounded shadow bg-primary transition-transform duration-200 hover:bg-primary/80 active:scale-95 focus:ring-2 focus:ring-primary/50">Contact Us</Link>
     </header>
   );
 } 

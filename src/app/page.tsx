@@ -63,8 +63,8 @@ const Home: React.FC = () => {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="bg-white rounded-xl shadow-md hover:shadow-xl p-8 text-center group hover:scale-105 transition-all duration-300">
               <Crown className="h-12 w-12 text-primary mx-auto mb-4 group-hover:text-yellow-600 transition-colors" />
-              <h3 className="text-xl font-semibold text-gray-800 mb-3">Bridal Collections</h3>
-              <p className="text-gray-600">Exquisite wedding jewelry crafted for your special day</p>
+              <h3 className="text-xl font-semibold text-gray-800 mb-3">Lightweight Collections</h3>
+              <p className="text-gray-600">Delicate designs crafted for effortless everyday elegance</p>
             </div>
             <div className="bg-white rounded-xl shadow-md hover:shadow-xl p-8 text-center group hover:scale-105 transition-all duration-300">
               <Sparkles className="h-12 w-12 text-primary mx-auto mb-4 group-hover:text-yellow-600 transition-colors" />
@@ -92,38 +92,50 @@ const Home: React.FC = () => {
             Our Masterpieces
           </h2>
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="relative group overflow-hidden rounded-xl shadow-lg transition-transform duration-200 active:scale-95 focus-within:scale-105">
-              <div className="h-64 bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center">
-                <div className="flex flex-col items-center justify-center text-center h-full w-full transition-opacity duration-300 group-hover:opacity-0 group-active:opacity-0 group-focus-within:opacity-0">
-                  <Crown className="h-16 w-16 mx-auto mb-4 text-white drop-shadow-lg" />
-                  <h3 className="text-xl font-semibold text-white drop-shadow-lg">Traditional Gold</h3>
-                </div>
-                <Link href="/collections?type=traditional" className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-90 opacity-0 group-hover:opacity-100 group-active:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300">
-                  <span className="text-lg font-semibold text-white drop-shadow-lg">View Collection</span>
-                </Link>
+            {/* Traditional Gold Card */}
+            <div className="relative group overflow-hidden rounded-xl shadow-lg transition-transform duration-200 active:scale-95 focus-within:scale-105 h-64">
+              {/* Background image */}
+              <div className="absolute inset-0 z-0 bg-cover bg-center" style={{ backgroundImage: "url('/collections/traditional-gold-cover.png')" }} />
+              {/* Overlay */}
+              <div className="absolute inset-0 z-10 bg-opacity-50 transition-opacity duration-300 group-hover:bg-opacity-60 group-active:bg-opacity-60 group-focus-within:bg-opacity-60" />
+              {/* Content */}
+              <div className="relative z-20 flex flex-col items-center justify-center text-center h-full w-full">
+                {/* <Crown className="h-16 w-16 mx-auto mb-4 text-white drop-shadow-lg" /> */}
+                <h3 className="text-2xl font-extrabold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] tracking-wide">
+                  Traditional Gold
+                </h3>
               </div>
+              <Link href="/collections?type=traditional" className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-90 opacity-0 group-hover:opacity-100 group-active:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300 z-30">
+                <span className="text-lg font-semibold text-white drop-shadow-lg">View Collection</span>
+              </Link>
             </div>
-            <div className="relative group overflow-hidden rounded-xl shadow-lg transition-transform duration-200 active:scale-95 focus-within:scale-105">
-              <div className="h-64 bg-gradient-to-br from-purple-400 to-pink-600 flex items-center justify-center">
-                <div className="flex flex-col items-center justify-center text-center h-full w-full transition-opacity duration-300 group-hover:opacity-0 group-active:opacity-0 group-focus-within:opacity-0">
-                  <Sparkles className="h-16 w-16 mx-auto mb-4 text-white drop-shadow-lg" />
-                  <h3 className="text-xl font-semibold text-white drop-shadow-lg">Diamond Jewelry</h3>
-                </div>
-                <Link href="/collections?type=diamond" className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-90 opacity-0 group-hover:opacity-100 group-active:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300">
-                  <span className="text-lg font-semibold text-white drop-shadow-lg">View Collection</span>
-                </Link>
+            {/* Diamond Jewelry Card */}
+            <div className="relative group overflow-hidden rounded-xl shadow-lg transition-transform duration-200 active:scale-95 focus-within:scale-105 h-64">
+              <div className="absolute inset-0 z-0 bg-cover bg-center" style={{ backgroundImage: "url('/collections/diamond-jewelry-cover.png')" }} />
+              <div className="absolute inset-0 z-10  bg-opacity-50 transition-opacity duration-300 group-hover:bg-opacity-60 group-active:bg-opacity-60 group-focus-within:bg-opacity-60" />
+              <div className="relative z-20 flex flex-col items-center justify-center text-center h-full w-full">
+                {/* <Sparkles className="h-16 w-16 mx-auto mb-4 text-white drop-shadow-lg" /> */}
+                <h3 className="text-2xl font-extrabold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] tracking-wide">
+                  Diamond Jewelry
+                </h3>
               </div>
+              <Link href="/collections?type=diamond" className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-90 opacity-0 group-hover:opacity-100 group-active:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300 z-30">
+                <span className="text-lg font-semibold text-white drop-shadow-lg">View Collection</span>
+              </Link>
             </div>
-            <div className="relative group overflow-hidden rounded-xl shadow-lg transition-transform duration-200 active:scale-95 focus-within:scale-105">
-              <div className="h-64 bg-gradient-to-br from-rose-400 to-red-600 flex items-center justify-center">
-                <div className="flex flex-col items-center justify-center text-center h-full w-full transition-opacity duration-300 group-hover:opacity-0 group-active:opacity-0 group-focus-within:opacity-0">
-                  <Award className="h-16 w-16 mx-auto mb-4 text-white drop-shadow-lg" />
-                  <h3 className="text-xl font-semibold text-white drop-shadow-lg">Modern Elegance</h3>
-                </div>
-                <Link href="/collections?type=modern" className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-90 opacity-0 group-hover:opacity-100 group-active:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300">
-                  <span className="text-lg font-semibold text-white drop-shadow-lg">View Collection</span>
-                </Link>
+            {/* Modern Elegance Card */}
+            <div className="relative group overflow-hidden rounded-xl shadow-lg transition-transform duration-200 active:scale-95 focus-within:scale-105 h-64">
+              <div className="absolute inset-0 z-0 bg-cover bg-center" style={{ backgroundImage: "url('/collections/modern-elegance-cover.png')" }} />
+              <div className="absolute inset-0 z-10 bg-opacity-50 transition-opacity duration-300 group-hover:bg-opacity-60 group-active:bg-opacity-60 group-focus-within:bg-opacity-60" />
+              <div className="relative z-20 flex flex-col items-center justify-center text-center h-full w-full">
+                {/* <Award className="h-16 w-16 mx-auto mb-4 text-white drop-shadow-lg" /> */}
+                <h3 className="text-2xl font-extrabold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] tracking-wide">
+                  Modern Elegance
+                </h3>
               </div>
+              <Link href="/collections?type=modern" className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-90 opacity-0 group-hover:opacity-100 group-active:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300 z-30">
+                <span className="text-lg font-semibold text-white drop-shadow-lg">View Collection</span>
+              </Link>
             </div>
           </div>
         </div>
@@ -145,10 +157,9 @@ const Home: React.FC = () => {
                 </div>
               </div>
               <p className="text-gray-600 mb-4 italic">
-                &ldquo;FERA crafted the most beautiful wedding set for us. The attention to detail and quality is unmatched. 
-                We couldn&apos;t be happier with our choice!&rdquo;
+                &ldquo;Absolutely loved the lightweight gold jewelry collection at Fera Gold and Diamond! Their designs are elegant and unique. The staff was extremely polite and helpful throughout the visit. A special mention to the owner, Mr. Abu—his customer service was outstanding, and he offered a very good discount. Really impressed with the overall experience. Highly recommended!&rdquo;
               </p>
-              <p className="font-semibold text-gray-800">- Priya &amp; Raj</p>
+              <p className="font-semibold text-gray-800">- Risam Rahim</p>
             </div>
             <div className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg transition-shadow duration-300">
               <div className="flex items-center mb-4">
@@ -159,10 +170,9 @@ const Home: React.FC = () => {
                 </div>
               </div>
               <p className="text-gray-600 mb-4 italic">
-                &ldquo;Three generations of our family have trusted FERA. Their expertise and genuine care for customers 
-                sets them apart from everyone else.&rdquo;
+                &ldquo;I recently purchased a neckalce and I am more than happier! The craftsmanship is exceptional—the item looks even more beautiful than I expected. The piece feels sturdy and well-made, with no visible flaws.&rdquo;
               </p>
-              <p className="font-semibold text-gray-800">- Lakshmi Nair</p>
+              <p className="font-semibold text-gray-800">- Thouseef Muhammed</p>
             </div>
             <div className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg transition-shadow duration-300">
               <div className="flex items-center mb-4">
@@ -173,10 +183,9 @@ const Home: React.FC = () => {
                 </div>
               </div>
               <p className="text-gray-600 mb-4 italic">
-                &ldquo;The custom design process was seamless and the final piece exceeded all expectations. 
-                FERA truly understands luxury jewelry.&rdquo;
+                &ldquo;I&apos;m very happy with their collections and service.They have best options for light weight chains for reasonable prices.Thanks to Abu for your quick response and good customer service.&rdquo;
               </p>
-              <p className="font-semibold text-gray-800">- Arjun Menon</p>
+              <p className="font-semibold text-gray-800">- Sumin Fathima</p>
             </div>
           </div>
         </div>
@@ -208,8 +217,8 @@ const Home: React.FC = () => {
                   <Phone className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
                   <div>
                     <h3 className="font-semibold text-gray-800 mb-2">Contact Us</h3>
-                    <p className="text-gray-600">{PRIMARY_PHONE}</p>
-                  </div>
+                      <a href={`tel:${PRIMARY_PHONE.replace('+', '')}`} className="underline text-primary hover:text-primary/80">{PRIMARY_PHONE.replace('+', '')}</a>
+                    </div>
                 </div>
                 <div className="pt-4">
                   <button className="bg-green-500 text-white px-8 py-3 rounded-xl font-semibold hover:bg-green-600 transition-colors duration-300 flex items-center space-x-2" onClick={() => window.open(WHATSAPP_URL, '_blank')}>
@@ -231,7 +240,7 @@ const Home: React.FC = () => {
       </section>
 
       {/* Live Gold Price */}
-      <section className="py-12 px-6 bg-gradient-to-r from-yellow-50 to-yellow-100 border-t border-yellow-200">
+      {/* <section className="py-12 px-6 bg-gradient-to-r from-yellow-50 to-yellow-100 border-t border-yellow-200">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between">
             <div>
@@ -250,7 +259,7 @@ const Home: React.FC = () => {
             </div>
           </div>
         </div>
-      </section>
+      </section> */}
     </div>
   );
 };
