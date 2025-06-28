@@ -14,11 +14,15 @@ import {
   PINCODE,
   COUNTRY,
   BUSINESS_HOURS_SCHEMA,
-  GEO_COORDINATES
+  GEO_COORDINATES,
+  CONTACT_EMAIL
 } from "../constants";
 
 export const metadata: Metadata = {
-  title: `${BUSINESS_NAME} - Premier Jewellery Destination in ${CITY}`,
+  title: {
+    default: `${BUSINESS_NAME} - Best Jewellery Shop in ${CITY}, ${STATE} | Gold & Diamond Jewellery`,
+    template: `%s | ${BUSINESS_NAME} - Jewellery Shop in ${CITY}, ${STATE}`
+  },
   description: BUSINESS_DESCRIPTION,
   keywords: SEO_KEYWORDS,
   authors: [{ name: BUSINESS_NAME }],
@@ -34,16 +38,16 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: `${BUSINESS_NAME} - Premier Jewellery Destination`,
+    title: `${BUSINESS_NAME} - Best Jewellery Shop in ${CITY}, ${STATE}`,
     description: BUSINESS_DESCRIPTION,
     url: DOMAIN_URL,
     siteName: BUSINESS_NAME,
     images: [
       {
-        url: '/banner.png',
+        url: '/logo-dark.png',
         width: 1200,
         height: 630,
-        alt: `${BUSINESS_NAME} - Premium Jewellery Collection`,
+        alt: `${BUSINESS_NAME} - Premium Jewellery Collection in ${CITY}`,
       },
     ],
     locale: 'en_US',
@@ -51,9 +55,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${BUSINESS_NAME} - Premier Jewellery Destination`,
+    title: `${BUSINESS_NAME} - Best Jewellery Shop in ${CITY}, ${STATE}`,
     description: BUSINESS_DESCRIPTION,
-    images: ['/banner.png'],
+    images: ['/logo-dark.png'],
   },
   robots: {
     index: true,
@@ -66,11 +70,14 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  // verification: {
-  //   google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE || '',
-  // },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION_CODE || '',
+  },
   icons: {
-    icon: '/favicon.png',
+    icon: [
+      { url: '/favicon.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon.png', sizes: '16x16', type: 'image/png' },
+    ],
     shortcut: '/favicon.png',
     apple: '/favicon.png',
   },
@@ -85,6 +92,7 @@ export const metadata: Metadata = {
     'business:contact_data:postal_code': PINCODE,
     'business:contact_data:country_name': COUNTRY,
     'business:contact_data:phone_number': PRIMARY_PHONE,
+    'business:contact_data:email': CONTACT_EMAIL,
   },
 };
 
@@ -98,6 +106,7 @@ export default function RootLayout({
       <head>
         <link rel="icon" type="image/png" href="/favicon.png" />
         <link rel="apple-touch-icon" href="/favicon.png" />
+        <link rel="manifest" href="/manifest.json" />
         <link 
           rel="preload"
           href="/fonts/Posterama2001-Regular.woff2"
@@ -114,6 +123,13 @@ export default function RootLayout({
         />
         <meta name="theme-color" content="#7e1a56" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="author" content={BUSINESS_NAME} />
+        <meta name="geo.region" content="IN-KL" />
+        <meta name="geo.placename" content={CITY} />
+        <meta name="geo.position" content={`${GEO_COORDINATES.latitude};${GEO_COORDINATES.longitude}`} />
+        <meta name="ICBM" content={`${GEO_COORDINATES.latitude}, ${GEO_COORDINATES.longitude}`} />
+        
+        {/* Enhanced Structured Data */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -122,6 +138,9 @@ export default function RootLayout({
               "@type": "JewelryStore",
               "name": BUSINESS_NAME,
               "description": BUSINESS_DESCRIPTION,
+              "url": DOMAIN_URL,
+              "logo": `${DOMAIN_URL}/logo-dark.png`,
+              "image": `${DOMAIN_URL}/logo-dark.png`,
               "address": {
                 "@type": "PostalAddress",
                 "streetAddress": FULL_ADDRESS,
@@ -131,6 +150,83 @@ export default function RootLayout({
                 "addressCountry": COUNTRY
               },
               "telephone": PRIMARY_PHONE,
+              "email": CONTACT_EMAIL,
+              "openingHours": BUSINESS_HOURS_SCHEMA,
+              "priceRange": "₹₹₹",
+              "paymentAccepted": "Cash, Credit Card, Debit Card, UPI",
+              "currenciesAccepted": "INR",
+              "areaServed": {
+                "@type": "City",
+                "name": CITY
+              },
+              "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": GEO_COORDINATES.latitude,
+                "longitude": GEO_COORDINATES.longitude
+              },
+              "sameAs": [
+                "https://www.facebook.com/share/16YKGNhNDX/",
+                "https://www.instagram.com/feragoldanddiamonds?igsh=amI5bGwzajVocm50",
+                "https://youtube.com/@feragoldanddiamond?feature=shared"
+              ],
+              "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "Jewellery Collections",
+                "itemListElement": [
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Product",
+                      "name": "Gold Jewellery",
+                      "description": "Traditional and modern gold jewellery designs"
+                    }
+                  },
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Product",
+                      "name": "Diamond Jewellery",
+                      "description": "Certified diamond jewellery and rings"
+                    }
+                  },
+                  {
+                    "@type": "Offer",
+                    "itemOffered": {
+                      "@type": "Product",
+                      "name": "Bridal Jewellery",
+                      "description": "Complete bridal jewellery collections"
+                    }
+                  }
+                ]
+              }
+            })
+          }}
+        />
+        
+        {/* Local Business Structured Data */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "LocalBusiness",
+              "name": BUSINESS_NAME,
+              "description": BUSINESS_DESCRIPTION,
+              "url": DOMAIN_URL,
+              "telephone": PRIMARY_PHONE,
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": FULL_ADDRESS,
+                "addressLocality": CITY,
+                "addressRegion": STATE,
+                "postalCode": PINCODE,
+                "addressCountry": COUNTRY
+              },
+              "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": GEO_COORDINATES.latitude,
+                "longitude": GEO_COORDINATES.longitude
+              },
               "openingHours": BUSINESS_HOURS_SCHEMA,
               "priceRange": "₹₹₹"
             })

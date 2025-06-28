@@ -5,7 +5,7 @@ export const SECONDARY_PHONE = "+919539396303";
 
 // Business Information
 export const BUSINESS_NAME = "FERA Gold & Diamonds";
-export const BUSINESS_DESCRIPTION = "Premier jewellery destination in Erattupetta offering the finest collection of gold and diamond jewellery.";
+export const BUSINESS_DESCRIPTION = "Premier jewellery destination in Erattupetta, Kottayam offering the finest collection of gold and diamond jewellery. Best jewellery shop in Erattupetta for traditional and modern designs.";
 
 // Address Information
 export const STREET_ADDRESS = "20/117 Pazhayaparambil Arcade, Kurikkal Nagar";
@@ -18,7 +18,7 @@ export const PINCODE = "686001";
 export const FULL_ADDRESS = `${STREET_ADDRESS}, ${CITY}, ${STATE} ${PINCODE}, ${COUNTRY}`;
 
 // Domain and URLs
-export const DOMAIN_URL = "https://feragoldanddiamonds.com";
+export const DOMAIN_URL = "https://www.feragoldanddiamonds.com";
 export const WEBSITE_URL = DOMAIN_URL;
 
 // Social Media (add these when you have social media accounts)
@@ -32,13 +32,24 @@ export const GMAP_URL = "https://maps.app.goo.gl/bhdojCCjXBV5kR7Q7";
 export const BUSINESS_HOURS = "Monday - Saturday: 9:00 AM - 7:00 PM";
 export const BUSINESS_HOURS_SCHEMA = "Mo-Sa 09:00-19:00";
 
-// SEO Keywords
+// Enhanced SEO Keywords for Local Search
 export const SEO_KEYWORDS = [
+  // Primary Keywords
+  "jewellery shop Erattupetta",
+  "gold shop Erattupetta",
+  "diamond shop Erattupetta",
+  "jewellery store Kottayam",
+  "gold jewellery shop Erattupetta",
+  "diamond jewellery shop Erattupetta",
+  "FERA Gold and Diamonds",
+  "best jewellery shop Erattupetta",
+  "jewellery shop near me",
+  "gold shop near me",
+  
+  // Product Keywords
   "gold jewellery",
   "diamond jewellery", 
   "jewellery store",
-  "Erattupetta",
-  "FERA",
   "gold rings",
   "diamond rings",
   "necklaces",
@@ -53,7 +64,29 @@ export const SEO_KEYWORDS = [
   "traditional gold jewellery",
   "modern jewellery designs",
   "certified diamonds",
-  "hallmarked gold"
+  "hallmarked gold",
+  "lightweight gold jewellery",
+  "custom jewellery designs",
+  
+  // Local Keywords
+  "Erattupetta jewellery",
+  "Kottayam jewellery",
+  "Kerala jewellery shop",
+  "Erattupetta gold shop",
+  "Kottayam gold shop",
+  "jewellery shop Kerala",
+  "gold shop Kerala",
+  "diamond shop Kerala",
+  
+  // Service Keywords
+  "jewellery repair",
+  "jewellery cleaning",
+  "jewellery exchange",
+  "gold exchange",
+  "diamond certification",
+  "jewellery valuation",
+  "custom jewellery",
+  "jewellery consultation"
 ].join(", ");
 
 // Coordinates for Erattupetta
