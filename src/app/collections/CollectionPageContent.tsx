@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { COLLECTIONS } from "../../constants";
-import CollectionCard from "../../components/CollectionCard";
+import ProductCard from "../../components/ProductCard";
 import { capitalizeFirstLetter } from "@/utils";
 import ComingSoon from "@/components/ComingSoon";
 
@@ -25,7 +25,7 @@ export default function CollectionPageContent() {
           </h1>
           <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
             {filteredCollections.map((col) => (
-              <CollectionCard
+              <ProductCard
                 key={col.type}
                 name={col.name}
                 image={col.image}
