@@ -1,10 +1,12 @@
-'use client'
-
 import React from 'react';
-import { Star, MapPin, Phone, MessageCircle, Crown, Sparkles, Award, Shield } from 'lucide-react';
-import { FULL_ADDRESS, PRIMARY_PHONE, WHATSAPP_URL, GMAP_URL } from '../constants';
+import { MapPin, Phone } from 'lucide-react';
+import { FULL_ADDRESS, PRIMARY_PHONE, GMAP_URL } from '../constants';
 import Link from 'next/link';
 import Image from "next/image";
+import WhatsAppButton from '../components/WhatsAppButton';
+import CollectionCard from '../components/CollectionCard';
+import TestimonialCard from '../components/TestimonialCard';
+import SpecialtyCard from '../components/SpecialtyCard';
 
 const Home: React.FC = () => {
   return (
@@ -65,26 +67,26 @@ const Home: React.FC = () => {
             Our Specialties
           </h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="bg-white rounded-xl shadow-md hover:shadow-xl p-8 text-center group hover:scale-105 transition-all duration-300">
-              <Crown className="h-12 w-12 text-primary mx-auto mb-4 group-hover:text-yellow-600 transition-colors" />
-              <h3 className="text-xl font-semibold text-gray-800 mb-3">Lightweight Collections</h3>
-              <p className="text-gray-600">Delicate designs crafted for effortless everyday elegance</p>
-            </div>
-            <div className="bg-white rounded-xl shadow-md hover:shadow-xl p-8 text-center group hover:scale-105 transition-all duration-300">
-              <Sparkles className="h-12 w-12 text-primary mx-auto mb-4 group-hover:text-yellow-600 transition-colors" />
-              <h3 className="text-xl font-semibold text-gray-800 mb-3">Custom Designs</h3>
-              <p className="text-gray-600">Personalized jewelry made to your unique vision</p>
-            </div>
-            <div className="bg-white rounded-xl shadow-md hover:shadow-xl p-8 text-center group hover:scale-105 transition-all duration-300">
-              <Award className="h-12 w-12 text-primary mx-auto mb-4 group-hover:text-yellow-600 transition-colors" />
-              <h3 className="text-xl font-semibold text-gray-800 mb-3">Gold Purity Guaranteed</h3>
-              <p className="text-gray-600">Certified authentic gold with hallmark assurance</p>
-            </div>
-            <div className="bg-white rounded-xl shadow-md hover:shadow-xl p-8 text-center group hover:scale-105 transition-all duration-300">
-              <Shield className="h-12 w-12 text-primary mx-auto mb-4 group-hover:text-yellow-600 transition-colors" />
-              <h3 className="text-xl font-semibold text-gray-800 mb-3">Lifetime Service</h3>
-              <p className="text-gray-600">Comprehensive after-sales care and maintenance</p>
-            </div>
+            <SpecialtyCard 
+              iconName="Crown"
+              title="Lightweight Collections"
+              description="Delicate designs crafted for effortless everyday elegance"
+            />
+            <SpecialtyCard 
+              iconName="Sparkles"
+              title="Custom Designs"
+              description="Personalized jewelry made to your unique vision"
+            />
+            <SpecialtyCard 
+              iconName="Award"
+              title="Gold Purity Guaranteed"
+              description="Certified authentic gold with hallmark assurance"
+            />
+            <SpecialtyCard 
+              iconName="Shield"
+              title="Lifetime Service"
+              description="Comprehensive after-sales care and maintenance"
+            />
           </div>
         </div>
       </section>
@@ -96,51 +98,21 @@ const Home: React.FC = () => {
             Our Masterpieces
           </h2>
           <div className="grid md:grid-cols-3 gap-8">
-            {/* Traditional Gold Card */}
-            <div className="relative group overflow-hidden rounded-xl shadow-lg transition-transform duration-200 active:scale-95 focus-within:scale-105 h-64">
-              {/* Background image */}
-              <div className="absolute inset-0 z-0 bg-cover bg-center" style={{ backgroundImage: "url('/collections/traditional-gold-cover.png')" }} />
-              {/* Overlay */}
-              <div className="absolute inset-0 z-10 bg-opacity-50 transition-opacity duration-300 group-hover:bg-opacity-60 group-active:bg-opacity-60 group-focus-within:bg-opacity-60" />
-              {/* Content */}
-              <div className="relative z-20 flex flex-col items-center justify-center text-center h-full w-full">
-                {/* <Crown className="h-16 w-16 mx-auto mb-4 text-white drop-shadow-lg" /> */}
-                <h3 className="text-2xl font-extrabold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] tracking-wide">
-                  Traditional Gold
-                </h3>
-              </div>
-              <Link href="/collections?type=traditional" className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-90 opacity-0 group-hover:opacity-100 group-active:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300 z-30">
-                <span className="text-lg font-semibold text-white drop-shadow-lg">View Collection</span>
-              </Link>
-            </div>
-            {/* Diamond Jewelry Card */}
-            <div className="relative group overflow-hidden rounded-xl shadow-lg transition-transform duration-200 active:scale-95 focus-within:scale-105 h-64">
-              <div className="absolute inset-0 z-0 bg-cover bg-center" style={{ backgroundImage: "url('/collections/diamond-jewelry-cover.png')" }} />
-              <div className="absolute inset-0 z-10  bg-opacity-50 transition-opacity duration-300 group-hover:bg-opacity-60 group-active:bg-opacity-60 group-focus-within:bg-opacity-60" />
-              <div className="relative z-20 flex flex-col items-center justify-center text-center h-full w-full">
-                {/* <Sparkles className="h-16 w-16 mx-auto mb-4 text-white drop-shadow-lg" /> */}
-                <h3 className="text-2xl font-extrabold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] tracking-wide">
-                  Diamond Jewelry
-                </h3>
-              </div>
-              <Link href="/collections?type=diamond" className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-90 opacity-0 group-hover:opacity-100 group-active:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300 z-30">
-                <span className="text-lg font-semibold text-white drop-shadow-lg">View Collection</span>
-              </Link>
-            </div>
-            {/* Modern Elegance Card */}
-            <div className="relative group overflow-hidden rounded-xl shadow-lg transition-transform duration-200 active:scale-95 focus-within:scale-105 h-64">
-              <div className="absolute inset-0 z-0 bg-cover bg-center" style={{ backgroundImage: "url('/collections/modern-elegance-cover.png')" }} />
-              <div className="absolute inset-0 z-10 bg-opacity-50 transition-opacity duration-300 group-hover:bg-opacity-60 group-active:bg-opacity-60 group-focus-within:bg-opacity-60" />
-              <div className="relative z-20 flex flex-col items-center justify-center text-center h-full w-full">
-                {/* <Award className="h-16 w-16 mx-auto mb-4 text-white drop-shadow-lg" /> */}
-                <h3 className="text-2xl font-extrabold text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] tracking-wide">
-                  Modern Elegance
-                </h3>
-              </div>
-              <Link href="/collections?type=modern" className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-90 opacity-0 group-hover:opacity-100 group-active:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300 z-30">
-                <span className="text-lg font-semibold text-white drop-shadow-lg">View Collection</span>
-              </Link>
-            </div>
+            <CollectionCard 
+              title="Traditional Gold"
+              imageUrl="/collections/traditional-gold-cover.png"
+              href="/collections?type=traditional"
+            />
+            <CollectionCard 
+              title="Diamond Jewelry"
+              imageUrl="/collections/diamond-jewelry-cover.png"
+              href="/collections?type=diamond"
+            />
+            <CollectionCard 
+              title="Modern Elegance"
+              imageUrl="/collections/modern-elegance-cover.png"
+              href="/collections?type=modern"
+            />
           </div>
         </div>
       </section>
@@ -152,45 +124,18 @@ const Home: React.FC = () => {
             What Our Customers Say
           </h2>
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg transition-shadow duration-300">
-              <div className="flex items-center mb-4">
-                <div className="flex text-yellow-400 mr-2">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-5 w-5 fill-current" />
-                  ))}
-                </div>
-              </div>
-              <p className="text-gray-600 mb-4 italic">
-                &ldquo;Absolutely loved the lightweight gold jewelry collection at Fera Gold and Diamond! Their designs are elegant and unique. The staff was extremely polite and helpful throughout the visit. A special mention to the owner, Mr. Abu—his customer service was outstanding, and he offered a very good discount. Really impressed with the overall experience. Highly recommended!&rdquo;
-              </p>
-              <p className="font-semibold text-gray-800">- Risam Rahim</p>
-            </div>
-            <div className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg transition-shadow duration-300">
-              <div className="flex items-center mb-4">
-                <div className="flex text-yellow-400 mr-2">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-5 w-5 fill-current" />
-                  ))}
-                </div>
-              </div>
-              <p className="text-gray-600 mb-4 italic">
-                &ldquo;I recently purchased a neckalce and I am more than happier! The craftsmanship is exceptional—the item looks even more beautiful than I expected. The piece feels sturdy and well-made, with no visible flaws.&rdquo;
-              </p>
-              <p className="font-semibold text-gray-800">- Thouseef Muhammed</p>
-            </div>
-            <div className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg transition-shadow duration-300">
-              <div className="flex items-center mb-4">
-                <div className="flex text-yellow-400 mr-2">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-5 w-5 fill-current" />
-                  ))}
-                </div>
-              </div>
-              <p className="text-gray-600 mb-4 italic">
-                &ldquo;I&apos;m very happy with their collections and service.They have best options for light weight chains for reasonable prices.Thanks to Abu for your quick response and good customer service.&rdquo;
-              </p>
-              <p className="font-semibold text-gray-800">- Sumin Fathima</p>
-            </div>
+            <TestimonialCard 
+              text="Absolutely loved the lightweight gold jewelry collection at Fera Gold and Diamond! Their designs are elegant and unique. The staff was extremely polite and helpful throughout the visit. A special mention to the owner, Mr. Abu—his customer service was outstanding, and he offered a very good discount. Really impressed with the overall experience. Highly recommended!"
+              author="Risam Rahim"
+            />
+            <TestimonialCard 
+              text="I recently purchased a neckalce and I am more than happier! The craftsmanship is exceptional—the item looks even more beautiful than I expected. The piece feels sturdy and well-made, with no visible flaws."
+              author="Thouseef Muhammed"
+            />
+            <TestimonialCard 
+              text="I'm very happy with their collections and service.They have best options for light weight chains for reasonable prices.Thanks to Abu for your quick response and good customer service."
+              author="Sumin Fathima"
+            />
           </div>
         </div>
       </section>
@@ -225,17 +170,16 @@ const Home: React.FC = () => {
                     </div>
                 </div>
                 <div className="pt-4">
-                  <button className="bg-green-500 text-white px-8 py-3 rounded-xl font-semibold hover:bg-green-600 transition-colors duration-300 flex items-center space-x-2" onClick={() => window.open(WHATSAPP_URL, '_blank')}>
-                    <MessageCircle className="h-5 w-5" />
-                    <span>WhatsApp Us</span>
-                  </button>
+                  <WhatsAppButton />
                 </div>
               </div>
             </div>
             <div className="bg-gray-100 rounded-xl overflow-hidden shadow-lg">
-              <img
+              <Image
                 src="/shop-image.jpg"
                 alt="FERA Gold & Diamonds Storefront"
+                width={600}
+                height={400}
                 className="w-full h-[300px] md:h-[400px] object-cover rounded-xl"
               />
             </div>
