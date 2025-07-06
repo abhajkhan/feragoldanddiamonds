@@ -101,17 +101,17 @@ const Home: React.FC = () => {
             <CollectionCard 
               title="Traditional Gold"
               imageUrl="/collections/traditional-gold-cover.png"
-              href="/collections?type=traditional"
+              href="/collections"
             />
             <CollectionCard 
               title="Diamond Jewelry"
               imageUrl="/collections/diamond-jewelry-cover.png"
-              href="/collections?type=diamond"
+              href="/collections"
             />
             <CollectionCard 
               title="Modern Elegance"
               imageUrl="/collections/modern-elegance-cover.png"
-              href="/collections?type=modern"
+              href="/collections"
             />
           </div>
         </div>

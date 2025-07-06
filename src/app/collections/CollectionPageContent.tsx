@@ -1,39 +1,19 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { COLLECTIONS } from "../../constants";
-import ProductCard from "../../components/ProductCard";
-import { capitalizeFirstLetter } from "@/utils";
-import ComingSoon from "@/components/ComingSoon";
+import CollectionGrid from "@/components/CollectionGrid";
+import CategoryCards from "@/components/CategoryCards";
 
 export default function CollectionPageContent() {
   const searchParams = useSearchParams();
-  const type = searchParams.get("type");
+  const category = searchParams.get("type");
+  console.log(`category: ${category}`);
 
-  const filteredCollections = type
-    ? COLLECTIONS.filter((col) => col.type === type)
-    : COLLECTIONS;
+  // If no category is selected, show category cards
+  if (category == null) {
+    return <CategoryCards />;
+  }
 
-  return (
-    <>
-      {filteredCollections.length === 0 ? (
-        <ComingSoon />
-      ) : (
-        <div className="min-h-screen bg-gradient-to-b from-white to-yellow-50 py-16 px-4">
-          <h1 className="text-4xl md:text-5xl font-bold text-center text-gray-800 mb-12">
-            {type ? `${capitalizeFirstLetter(type)} Collections` : "Our Collections"}
-          </h1>
-          <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-            {filteredCollections.map((col) => (
-              <ProductCard
-                key={col.type}
-                name={col.name}
-                image={col.image}
-              />
-            ))}
-          </div>
-        </div>
-      )}
-    </>
-  );
+  // If a category is selected, show the collection grid
+  return <CollectionGrid category={category} />;
 } 
