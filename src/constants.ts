@@ -95,20 +95,15 @@ export const GEO_COORDINATES = {
   longitude: "76.7789"
 };
 
-// Type for a collection item
-export type Collection = {
-  name: string;
-  image: string;
-  type: string;
-};
+// Collection types are now handled by the blob service
+// See src/services/blobService.ts for collection categories
 
-// Collection Data (edit image filenames as needed)
-export const COLLECTIONS: Collection[] = [
-  // {
-  //   name: "Bridal Collections",
-  //   image: "/collections/bridal.jpg",
-  //   type: "bridal",
-  // },
-  
-  // Add more collections as needed
-];
+// Vercel Blob configuration
+export const BLOB_BASE_URL = 'https://mwjskorjumwouhzp.public.blob.vercel-storage.com/';
+
+/**
+ * Constructs the full blob URL from a pathname
+ */
+export function getBlobUrl(pathname: string): string {
+  return `${BLOB_BASE_URL}${pathname}`;
+}
