@@ -152,7 +152,7 @@ export default function App() {
     </main>
     <footer className="footer">
       <Brand footer />
-      <p>Erattupetta, Kottayam, Kerala<br/><span>Campaign imagery is illustrative. Catalogue photographs are from FERA.</span></p>
+      <p>Erattupetta, Kottayam, Kerala<br/><span>Campaign and AI-refined images are illustrative. Original catalogue photographs are available separately.</span></p>
       <div className="footer-links">
         <a href="https://www.instagram.com/feragoldanddiamonds" target="_blank" rel="noreferrer" aria-label="Instagram"><Camera size={20} strokeWidth={1.5}/></a>
         <a href="tel:+919605949094" aria-label="Call FERA"><Phone size={19} strokeWidth={1.5}/></a>

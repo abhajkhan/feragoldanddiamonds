@@ -1,9 +1,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
 const root='dist/client', assets=path.join(root,'assets');
-const mime={'.webp':'image/webp','.png':'image/png','.ttf':'font/ttf','.woff2':'font/woff2'};
+const mime={'.webp':'image/webp','.png':'image/png','.ttf':'font/ttf','.woff2':'font/woff2','.woff':'font/woff'};
 const data={};
-for(const name of fs.readdirSync(assets)){let type=mime[path.extname(name)];if(type)data[name]='data:'+type+';base64,'+fs.readFileSync(path.join(assets,name)).toString('base64')}
+function collect(directory, prefix=''){
+  for(const entry of fs.readdirSync(directory,{withFileTypes:true})){
+    const name=prefix+entry.name, file=path.join(directory,entry.name);
+    if(entry.isDirectory()) collect(file,name+'/');
+    else {const type=mime[path.extname(name)];if(type)data[name]='data:'+type+';base64,'+fs.readFileSync(file).toString('base64')}
+  }
+}
+collect(assets);
 const jsfile=fs.readdirSync(assets).find(x=>/^index-.*\.js$/.test(x)),cssfile=fs.readdirSync(assets).find(x=>/^index-.*\.css$/.test(x));
 let js=fs.readFileSync(path.join(assets,jsfile),'utf8').replace(/<\/script/gi,'<\\/script');
 let css=fs.readFileSync(path.join(assets,cssfile),'utf8').replace(/\/assets\/([A-Za-z0-9_.-]+)(?=[)"'])/g,(m,n)=>data[n]||m);

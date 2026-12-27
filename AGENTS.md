@@ -16,3 +16,6 @@ Keep the original hero/mobile treatment intact. Homepage must offer meaningful c
 
 ## Git branch policy
 Preserve this independent prototype on `redesign/fera-experience`. Do not modify or merge into `main`, which is the original Next.js production application, without explicit user authorization. Keep dependencies, build output, local QA downloads and secrets out of Git. Continue making small descriptive commits on the redesign branch.
+
+## Refined photography iteration (2026-12-27)
+Use the owner-supplied AI-refined photography as visually labelled design previews, not verified stock images. Preserve original catalogue images and exact source references separately. The `earring-rep-01..04` images supersede earring-2..5 in the curated presentation (a provisional curation decision). Do not assign actual catalogue SKUs to isolated earrings or visually unmatched images. Any comparison source association is provisional until the shop confirms it. Keep hero and responsive mobile experience intact; create WebP variants at 480px and 960px, lazy-load gallery images and use the detail version on demand.

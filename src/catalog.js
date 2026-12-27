@@ -119,6 +119,46 @@ export const catalog = [
     "reference": "IMG_3885",
     "id": "rings/IMG_3885-oFzpU36B5NoLgoyVD3oBEYyKXZsTBY.jpg",
     "image": "catalog/rings-3.webp"
+  },
+  {
+    "key": "necklaces-4",
+    "category": "Necklaces",
+    "name": "Layered necklace",
+    "reference": "IMG_3853",
+    "id": "necklaces /IMG_3853-EjXXR1GhEcaHEKKcYogP6c8pVs6hUD.jpg",
+    "image": "catalog/necklaces-4.webp"
+  },
+  {
+    "key": "earrings-2",
+    "category": "Earrings",
+    "name": "Earring selection",
+    "reference": "IMG_3915",
+    "id": "earings /IMG_3915-WHypCyGwgspLSIjpj3u5QsG68buMvh.jpg",
+    "image": "catalog/earrings-2.webp"
+  },
+  {
+    "key": "earrings-4",
+    "category": "Earrings",
+    "name": "Earring selection",
+    "reference": "IMG_3917",
+    "id": "earings /IMG_3917-F8x9RqceFtyuHoMPSUwtwlzYi9MKSB.jpg",
+    "image": "catalog/earrings-4.webp"
+  },
+  {
+    "key": "earrings-5",
+    "category": "Earrings",
+    "name": "Earring selection",
+    "reference": "IMG_3918",
+    "id": "earings /IMG_3918-wWsUn84zCJhfXpEIgYkraUSYgUFi7x.jpg",
+    "image": "catalog/earrings-5.webp"
+  },
+  {
+    "key": "bangles-4",
+    "category": "Bangles & Bracelets",
+    "name": "Bangle",
+    "reference": "IMG_3893",
+    "id": "bangles /IMG_3893-LLxWmuOmWN5Kof31pwRhR0my1HRe5j.jpg",
+    "image": "catalog/bangles-4.webp"
   }
 ];
 export const featuredKeys = ["necklaces-1","rings-5","bangles-1","earrings-1","necklaces-3","rings-1","bangles-5","earrings-3"];

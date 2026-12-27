@@ -69,3 +69,22 @@
  .product-dialog{max-height:91svh;width:92vw}.product-dialog-inner{grid-template-columns:1fr}.product-dialog-image{min-height:0;max-height:46svh}.product-dialog-image img{max-height:46svh;width:100%;object-fit:contain}.product-dialog-copy{padding:23px 19px 25px;gap:12px}.product-dialog-copy h2{font-size:42px}.product-dialog-copy p{font-size:13px}.product-close{width:40px;height:40px;right:8px;top:8px}
 }
 @media(prefers-reduced-motion:reduce){.everyday-visual img,.detail-visual img,.showroom-piece:hover img{transform:none!important}}
+
+/* Refined photography is a separate image presentation, not verified inventory. */
+.showroom-photo{background:#e4d2be}
+.showroom-view-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.showroom-view-bar p{font-size:11px;line-height:1.5;color:#765868;text-align:right}
+.showroom-view-switch,.product-image-switch{display:inline-flex;align-items:center;gap:2px;background:#e8d6c4;padding:3px;border:1px solid #b3947d55}
+.showroom-view-switch button,.product-image-switch button{border:0;background:transparent;color:#5a3445;font:inherit;font-size:11px;padding:10px 14px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.showroom-view-switch button[aria-pressed=true],.product-image-switch button[aria-pressed=true]{background:#552038;color:#fff5e9}
+.showroom-view-switch button:focus-visible,.product-image-switch button:focus-visible{outline:2px solid #a16c40;outline-offset:2px}
+.detail-visual{background:#e4d2be}.detail-visual img{object-position:50% 26%}
+.product-dialog-image{position:relative}.product-dialog-image.refined{background:#e6d5c1}
+.product-image-switch{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#f4e8da}
+.product-dialog-copy .product-note{font-size:12px;color:#765868;border-left:2px solid #ad8b65;padding-left:10px}
+@media(max-width:600px){
+ .showroom-view-bar{align-items:flex-start;flex-direction:column;gap:8px;margin-bottom:10px}
+ .showroom-view-bar p{text-align:left;font-size:10px}
+ .showroom-view-switch button{font-size:11px;padding:9px 13px}
+ .product-image-switch{bottom:6px}.product-image-switch button{padding:7px 10px;font-size:10px}
+}
