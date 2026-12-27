@@ -1,0 +1,18 @@
+# Prototype Instructions
+
+Run the local server yourself and open the preview in the browser available to this environment. Do not give the user server-start instructions when you can run it.
+
+Before making substantial visual changes, use the Product Design plugin's `get-context` skill when the visual source is unclear or no longer matches the current goal. When the user gives durable prototype-specific design feedback, preferences, or decisions, record them in `AGENTS.md`.
+
+When implementing from a selected generated mock, treat that image as the source of truth for layout, component anatomy, density, spacing, color, typography, visible content, and hierarchy.
+
+Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts/prepare-sites-build.mjs`, and `tests/sites-worker.test.mjs` intact so the same local prototype can be handed to Sites. Before a Sites handoff, run `npm run build` and `npm run test:sites`; the build must leave `dist/client/index.html`, `dist/server/index.js`, and `dist/.openai/hosting.json`.
+
+## Responsive review feedback (2026-12-27)
+The user approved the mobile preview. Preserve the mobile layout and motion when refining desktop. At laptop sizes the hero heading, necklace and CTA must fit together inside the visible viewport, accounting for the header and the overlapping next section. Do not introduce permanent clipping of the display font's ascenders or descenders.
+
+## Digital Showroom iteration
+Keep the original hero/mobile treatment intact. Homepage must offer meaningful catalogue discovery, not empty motion sections. Use FERA's own existing catalogue photographs for product cards; keep illustrative campaign imagery separate. Do not infer pricing, weights, certifications, or current availability from photos. Product enquiries include catalogue reference and point to the existing catalogue. 
+
+## Git branch policy
+Preserve this independent prototype on `redesign/fera-experience`. Do not modify or merge into `main`, which is the original Next.js production application, without explicit user authorization. Keep dependencies, build output, local QA downloads and secrets out of Git. Continue making small descriptive commits on the redesign branch.

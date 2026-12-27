@@ -1,0 +1,71 @@
+/* FERA Digital Showroom — photographed catalogue with editorial pacing. */
+.showroom{position:relative;padding:clamp(64px,8vw,120px) 0;background:#f4e8da;color:#3c1729}
+.showroom-wrap{max-width:1600px;margin:0 auto;padding:0 5.8%}
+.showroom-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:34px}
+.showroom-heading .gold-rule,.everyday-copy .gold-rule,.detail-copy .gold-rule{margin:0 0 21px}
+.showroom-heading h2,.everyday-copy h2,.detail-copy h2{font-size:clamp(52px,6.3vw,104px);line-height:.98}
+.showroom-heading h2 em,.everyday-copy h2 em,.detail-copy h2 em{font-weight:400}
+.showroom-heading p{margin-top:14px;font-size:clamp(13px,1.2vw,16px);max-width:510px;line-height:1.7}
+.showroom-link{border:0;border-bottom:1px solid currentColor;padding:0 0 7px;background:none;color:inherit;display:inline-flex;align-items:center;gap:8px;line-height:1.35;font-size:11px;font-weight:700;letter-spacing:.105em;text-transform:uppercase;text-align:left;width:max-content;max-width:100%;cursor:pointer;transition:opacity .2s}
+.showroom-link:hover{opacity:.6}
+.showroom-filters{display:flex;gap:5px;flex-wrap:wrap;border-bottom:1px solid #5a293c2a;margin-bottom:24px}
+.showroom-filters button{color:#5a3445;border:0;border-bottom:2px solid transparent;background:none;font:inherit;font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:14px 17px;white-space:nowrap;cursor:pointer;transition:border-color .25s,color .25s}
+.showroom-filters button.active{color:#361222;border-color:#aa794a;font-weight:700}
+.showroom-filters button:hover{color:#311222}
+.showroom-rail{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 54px)/4);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#a37f64 transparent;overscroll-behavior-inline:contain;padding-bottom:13px}
+.showroom-piece{display:block;min-width:0;text-align:left;color:inherit;background:transparent;border:0;padding:0;scroll-snap-align:start;cursor:pointer;font:inherit}
+.showroom-photo{display:block;position:relative;aspect-ratio:4/5;background:#1d1417;overflow:hidden}
+.showroom-photo img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+.showroom-piece:hover img,.showroom-piece:focus-visible img{transform:scale(1.055)}
+.showroom-photo-action{position:absolute;right:12px;bottom:12px;width:42px;height:42px;display:grid;place-items:center;background:#f5e6d6;color:#3c1729;transition:transform .3s}
+.showroom-piece:hover .showroom-photo-action{transform:translateY(-4px)}
+.showroom-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 4px;font-size:13px;letter-spacing:.015em}
+.showroom-caption small{display:inline-flex;align-items:center;gap:4px;font-size:10px;opacity:.7;white-space:nowrap}
+.showroom-controls{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+.showroom-count{color:inherit;opacity:.65;font-size:11px;letter-spacing:.035em}
+.showroom-arrows{display:flex;gap:8px}
+.showroom-arrows button{border:1px solid currentColor;background:transparent;color:inherit;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.showroom-arrows button:not(:disabled):hover{background:#3c1729;color:#f4e8da}
+.showroom-arrows button:disabled{opacity:.3;cursor:default}
+.everyday-chapter{display:grid;grid-template-columns:54% 46%;min-height:clamp(480px,48vw,720px);background:#e8cdb6;color:#532238;overflow:hidden;--p:0}
+.everyday-visual{position:relative;overflow:hidden;min-height:480px}
+.everyday-visual img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 42%;transform:scale(calc(1.03 + var(--p)*.1));will-change:transform}
+.everyday-visual-accent{position:absolute;inset:0;background:linear-gradient(90deg,transparent 75%,#e8cdb6 100%)}
+.everyday-copy{padding:11% 12% 10% 10%;align-self:center}
+.everyday-copy p,.detail-copy p{margin:24px 0 28px;max-width:400px;font-size:clamp(13px,1.25vw,17px);line-height:1.8}
+.showroom-occasion{color:#f1ddc5;background:#2a0a1b}
+.showroom-occasion .showroom-heading h2{max-width:750px}
+.showroom-occasion .showroom-rail{scrollbar-color:#a47e5a #481d37}
+.showroom-occasion .showroom-photo-action{background:#dcc098}
+.showroom-occasion .showroom-arrows button:not(:disabled):hover{background:#ecd4b8;color:#2a0a1b}
+.occasion-link{margin-top:22px}
+.detail-chapter{display:grid;grid-template-columns:44% 56%;background:#1a0912;min-height:clamp(420px,44vw,650px);color:#f0d9bf;--p:0}
+.detail-copy{align-self:center;padding:12% 8% 12% 13%}
+.detail-visual{display:block;position:relative;overflow:hidden;min-height:400px;border:0;background:#100f11;padding:0;color:#f1ddc5;cursor:pointer}
+.detail-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;transform:scale(calc(1.06 + var(--p)*.1));transition:filter .35s}
+.detail-visual:hover img{filter:brightness(1.08)}
+.detail-visual span{position:absolute;bottom:22px;right:22px;display:grid;place-items:center;width:52px;height:52px;border:1px solid #efd8bd99;background:#22121b70}
+.product-dialog{margin:auto;padding:0;background:#f4e8da;color:#3c1729;border:0;width:min(900px,92vw);max-height:91svh;overflow:auto;box-shadow:0 25px 90px #13061180;animation:dialog-enter .25s ease both}
+.product-dialog::backdrop{background:#17060dd9;backdrop-filter:blur(5px)}
+.product-dialog-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative;align-items:stretch}
+.product-close{position:absolute;top:12px;right:12px;z-index:2;border:1px solid #583a4a55;background:#f4e8da;color:#3c1729;width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+.product-dialog-image{display:grid;place-items:center;min-height:390px;background:#191315}
+.product-dialog-image img{width:100%;height:100%;max-height:85svh;object-fit:contain}
+.product-dialog-copy{display:flex;align-items:flex-start;flex-direction:column;justify-content:center;padding:60px 36px 38px;gap:16px}
+.product-dialog-copy h2{font-size:clamp(42px,5vw,62px);line-height:.99}
+.product-dialog-copy p{font-size:14px;line-height:1.65}
+.product-dialog-copy .product-category{font-size:11px;text-transform:uppercase;letter-spacing:.15em}
+.product-dialog-copy .product-ref{font-size:11px;color:#785468}
+.product-enquire{color:#f4e8da;background:#552038;margin-top:8px;width:100%;text-align:center}
+.product-enquire:hover{background:#76364f}
+@keyframes dialog-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:850px){.showroom-rail{grid-auto-columns:calc((100% - 36px)/3)}.everyday-copy{padding:10% 7%}.detail-copy{padding:10% 8%}.showroom-caption{flex-wrap:wrap}.showroom-caption small{font-size:9px}}
+@media(max-width:600px){
+ .showroom{padding:56px 0 47px}.showroom-wrap{padding:0 6%}.showroom-heading{display:block;margin-bottom:24px}.showroom-heading h2,.everyday-copy h2,.detail-copy h2{font-size:54px}.showroom-heading p{margin-top:12px}.showroom-heading>.showroom-link{margin-top:20px}
+ .showroom-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:16px;margin-right:-6.8%}.showroom-filters button{font-size:10px;padding:12px 10px}.showroom-filters::-webkit-scrollbar{display:none}
+ .showroom-rail{grid-auto-columns:46%;gap:10px;margin-right:-6.8%;padding-right:6%;padding-bottom:8px}.showroom-photo-action{width:33px;height:33px;right:8px;bottom:8px}.showroom-caption{font-size:12px;gap:4px;margin-top:10px}.showroom-caption small{font-size:10px}.showroom-controls{margin-top:12px}.showroom-arrows button{width:40px;height:40px}
+ .everyday-chapter,.detail-chapter{grid-template-columns:1fr;min-height:auto}.everyday-visual{min-height:320px;aspect-ratio:1.12}.everyday-visual-accent{background:linear-gradient(0deg,#e8cdb6 0%,transparent 22%)}.everyday-copy{padding:38px 7% 48px}.everyday-copy p,.detail-copy p{margin:17px 0 23px}
+ .detail-copy{padding:53px 7% 38px}.detail-visual{min-height:0;aspect-ratio:1.05}.detail-visual span{width:44px;height:44px;bottom:15px;right:15px}
+ .product-dialog{max-height:91svh;width:92vw}.product-dialog-inner{grid-template-columns:1fr}.product-dialog-image{min-height:0;max-height:46svh}.product-dialog-image img{max-height:46svh;width:100%;object-fit:contain}.product-dialog-copy{padding:23px 19px 25px;gap:12px}.product-dialog-copy h2{font-size:42px}.product-dialog-copy p{font-size:13px}.product-close{width:40px;height:40px;right:8px;top:8px}
+}
+@media(prefers-reduced-motion:reduce){.everyday-visual img,.detail-visual img,.showroom-piece:hover img{transform:none!important}}

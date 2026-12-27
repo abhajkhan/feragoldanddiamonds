@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FERA — Elegance in Motion / Digital Showroom
 
-## Getting Started
+Independent React + Vite prototype for FERA Gold & Diamonds. This branch preserves the approved cinematic homepage and subsequent Digital Showroom iteration. It is not the production Next.js application on `main`.
 
-First, run the development server:
+**Preview:** https://fera-experience-preview.vercel.app/
 
-```bash
+## Development
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm run test:sites
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm run build` produces the static client in `dist/client` and the associated Sites worker packaging. `node scripts/export-standalone.mjs /path/to/preview.html` exports a single self-contained HTML file after building.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What is included
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Original FERA brand assets, responsive hero and layered jewellery motion.
+- Lightweight jewellery story, signature ring scene, category tiles, editorial chapters and showroom contact details.
+- The FERA Edit and occasion galleries: 15 curated catalogue views (including earring trays), category filtering and swipe/arrow navigation.
+- Product detail dialogs with catalogue-specific WhatsApp enquiries and links to the existing catalogue.
+- Local optimized WebP catalogue photographs, illustrative campaign imagery, licensed font subsets and reduced-motion support.
+- Build/export scripts, worker, tests and project design instructions.
 
-## Learn More
+## Catalogue and imagery
 
-To learn more about Next.js, take a look at the following resources:
+The curated catalogue snapshot was obtained from FERA's existing catalogue API on 27 December 2026. It is not a live inventory feed. Product reference identifiers are retained in `src/catalog.js`; no current pricing, weights, certifications or availability are inferred. Concept campaign photography is illustrative and not necessarily an available product. Original catalogue photographs remain separate from the concept campaign images.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Production safety
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The production application remains on `main`. Don't merge this experimental branch wholesale into `main`; review and integrate approved changes into Next.js deliberately. This prototype is deployed independently on the preview project. No production configuration or credentials are included.
 
-## Deploy on Vercel
+## Known limitations
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The signature ring scene is a high-resolution animated camera push-in rather than true 3D geometry. The catalogue snapshot and external links should be reviewed with the shop owner before launch.
