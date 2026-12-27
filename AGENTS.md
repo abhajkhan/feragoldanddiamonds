@@ -22,3 +22,6 @@ Use the owner-supplied AI-refined photography as visually labelled design previe
 
 ## Signature motion (Phase 4.3)
 Keep collection transitions and the product viewer purposeful, restrained and responsive. Reveal only newly visible gallery cards with a bounded stagger; preserve native horizontal scrolling. Keep the native dialog open during adjacent-piece navigation, restore focus when closing, and reset comparison/zoom on each new design. Image zoom is a photographic crop, not a 3D model. Respect reduced-motion preferences and avoid new animation dependencies. Keep the established hero untouched.
+
+## Mobile review (after Phase 4.3)
+The mobile screenshots showed rectangular logo backgrounds and an awkward signature headline/long empty scrolling area. Use the existing logo artwork with actual transparent background rather than screen blending; protect serif ascenders and descenders during hero entry. On phones, fit the signature photograph within the available width, group its heading as “Made to be” / “lived in.”, and remove the long sticky runway. Preserve the desktop composition and reduced-motion behavior.

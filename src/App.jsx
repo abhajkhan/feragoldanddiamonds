@@ -88,6 +88,16 @@ export default function App() {
   useMotion(root);
   return <div ref={root}>
     <a className="skip-link" href="#main">Skip to content</a>
+    <svg className="brand-filters" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        {/* Convert the original dark ink to cream with true alpha, including the white paper background. */}
+        <filter id="fera-brand-ink" colorInterpolationFilters="sRGB" x="0" y="0" width="100%" height="100%">
+          <feColorMatrix type="matrix" values="0 0 0 0 .957  0 0 0 0 .882  0 0 0 0 .796  -.2126 -.7152 -.0722 0 1" />
+          <feComponentTransfer><feFuncA type="linear" slope="1.18" intercept="-.08" /></feComponentTransfer>
+          <feComposite in2="SourceAlpha" operator="in" />
+        </filter>
+      </defs>
+    </svg>
     <Header />
     <main id="main">
       <section className="hero" id="home" aria-labelledby="hero-heading">
@@ -121,7 +131,7 @@ export default function App() {
           <img className="ring-art" src={image('ring-scene.webp')} alt="Delicate sculptural gold wave ring set with diamonds" loading="lazy" />
           <div className="ring-fade" />
           <div className="signature-copy" data-reveal>
-            <h2 id="signature-heading">Made to be lived in.</h2>
+            <h2 id="signature-heading"><span>Made to be</span>{' '}<span>lived in.</span></h2>
             <div className="gold-rule" />
             <p>Delicate. Modern. Effortlessly yours.</p>
           </div>
