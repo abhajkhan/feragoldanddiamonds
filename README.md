@@ -41,3 +41,11 @@ The signature ring scene is a high-resolution animated camera push-in rather tha
 The supplied ZIP contains 33 portrait images: 5 rings, 6 necklaces, 6 bangles and 16 earrings. A warm-ivory lighting system unifies the set. The initial satin-background earring-2 through earring-5 variants are omitted in favour of earring-rep-01 through earring-rep-04, whose backgrounds match the flat ivory styling. The 29 selected previews are exported at 480px and 960px width; two sizes together total 2,818,330 bytes (87.4% less than the 22,282,930-byte selected input set). The 480px variants total 485,648 bytes. Original assets remain separately available; AI outputs are not verified product records.
 
 `src/refinedCatalog.js` stores descriptive names, the supplied file names and internal preview codes; source associations are visual matches only, not verified SKU mappings. Unmatched preview enquiries ask FERA to identify the actual design. Before a client launch, obtain owner confirmation of every design and image association. Re-generate the preview files when necessary with `python scripts/prepare-refined-assets.py /path/to/extracted/refined` (requires Pillow). Original ZIP remains the project owner's source archive.
+
+## Signature Motion (Phase 4.3)
+- Viewport-triggered, bounded gallery card reveals; selected category changes reset the rail without delaying interactions.
+- Native swipe/scroll navigation with visible range and a proportional progress rail.
+- Editorial image curtain reveals, gentle hover/press feedback, and an animated product detail viewer.
+- Previous/next browsing in the active collection, source photo comparison, zoom toggle and mouse-position detail inspection at the original 960px detail size (2D photography).
+- Reduced-motion mode disables decorative entrances and transitions, keeping explicit zoom/navigation functional.
+- No new dependencies or changes to the approved hero. Run `npm run test:motion` for gallery geometry and detail-navigation regression tests.

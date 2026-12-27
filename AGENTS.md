@@ -19,3 +19,6 @@ Preserve this independent prototype on `redesign/fera-experience`. Do not modify
 
 ## Refined photography iteration (2026-12-27)
 Use the owner-supplied AI-refined photography as visually labelled design previews, not verified stock images. Preserve original catalogue images and exact source references separately. The `earring-rep-01..04` images supersede earring-2..5 in the curated presentation (a provisional curation decision). Do not assign actual catalogue SKUs to isolated earrings or visually unmatched images. Any comparison source association is provisional until the shop confirms it. Keep hero and responsive mobile experience intact; create WebP variants at 480px and 960px, lazy-load gallery images and use the detail version on demand.
+
+## Signature motion (Phase 4.3)
+Keep collection transitions and the product viewer purposeful, restrained and responsive. Reveal only newly visible gallery cards with a bounded stagger; preserve native horizontal scrolling. Keep the native dialog open during adjacent-piece navigation, restore focus when closing, and reset comparison/zoom on each new design. Image zoom is a photographic crop, not a 3D model. Respect reduced-motion preferences and avoid new animation dependencies. Keep the established hero untouched.

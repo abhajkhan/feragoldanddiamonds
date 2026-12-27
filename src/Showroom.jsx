@@ -1,8 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, MessageCircle, X } from 'lucide-react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, MessageCircle, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { catalog, featuredKeys } from './catalog';
 import { refinedCatalog, refinedFeaturedKeys, refinedOccasionKeys } from './refinedCatalog';
 import './showroom.css';
+import './showroom-motion.css';
+import { galleryWindow } from './showroomMotion';
 
 const SHOP = 'https://www.feragoldanddiamonds.com';
 const WA = 'https://wa.me/919605949094';
@@ -31,16 +33,67 @@ function ProductCard({ piece, onOpen }) {
 
 function Gallery({ pieces, label, onOpen, filterKey }) {
   const rail = useRef(null);
-  const [bounds, setBounds] = useState({ start:true, end:false });
-  useEffect(() => {
+  const progress = useRef(null);
+  const [bounds, setBounds] = useState({start:true,end:false,first:1,last:1});
+  useLayoutEffect(() => {
     const el = rail.current;
-    const sync = () => setBounds({start:el.scrollLeft < 4, end:el.scrollLeft + el.clientWidth >= el.scrollWidth - 4});
-    el.scrollLeft = 0;
-    sync();
-    el.addEventListener('scroll', sync, {passive:true});
-    const observer = new ResizeObserver(sync);
-    observer.observe(el);
-    return () => {el.removeEventListener('scroll', sync); observer.disconnect();};
+    const track = progress.current;
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0, cards = [];
+    const sync = () => {
+      frame = 0;
+      const next = galleryWindow(el.scrollLeft, el.clientWidth, el.scrollWidth, cards);
+      // The progress indicator moves without re-rendering all the cards.
+      track.style.setProperty('--rail-position', (next.fraction * (1 - next.coverage) * 100).toFixed(2)+'%');
+      track.style.setProperty('--rail-coverage', (next.coverage * 100).toFixed(2)+'%');
+      setBounds(prev => ['start','end','first','last'].every(k=>prev[k]===next[k]) ? prev :
+        {start:next.start,end:next.end,first:next.first,last:next.last});
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(sync); };
+    const measure = () => {
+      const left = el.getBoundingClientRect().left;
+      cards = [...el.children].map(card => {
+        const rect = card.getBoundingClientRect();
+        return {start:rect.left-left+el.scrollLeft,width:rect.width};
+      });
+      schedule();
+    };
+    // A filter change is immediate; only incoming visible cards animate.
+    el.scrollTo({left:0,behavior:'instant'});
+    measure();
+    const resize = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null;
+    resize?.observe(el);
+    window.addEventListener('resize', measure);
+    el.addEventListener('scroll',schedule,{passive:true});
+    let reveal;
+    const resetMotion = () => {
+      reveal?.disconnect();
+      const nodes = [...el.children];
+      nodes.forEach(node=>delete node.dataset.motion);
+      if (media.matches || !('IntersectionObserver' in window)) return;
+      nodes.forEach(node=>node.dataset.motion='pending');
+      reveal = new IntersectionObserver(entries=>{
+        // Stagger only the cards entering together, never all 29 items.
+        entries.filter(entry=>entry.isIntersecting).sort((a,b)=>a.boundingClientRect.left-b.boundingClientRect.left)
+          .forEach((entry,index)=>{
+            entry.target.style.setProperty('--card-delay',Math.min(index,3)*65+'ms');
+            entry.target.dataset.motion='revealed';
+            reveal.unobserve(entry.target);
+          });
+      },{threshold:.12,root:null});
+      nodes.forEach(node=>reveal.observe(node));
+    };
+    resetMotion();
+    media.addEventListener('change',resetMotion);
+    return () => {
+      reveal?.disconnect();
+      resize?.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize',measure);
+      el.removeEventListener('scroll',schedule);
+      media.removeEventListener('change',resetMotion);
+      [...el.children].forEach(node=>delete node.dataset.motion);
+    };
   }, [filterKey, pieces.length]);
   const move = direction => {
     const el = rail.current;
@@ -49,10 +102,13 @@ function Gallery({ pieces, label, onOpen, filterKey }) {
   };
   return <div className="showroom-gallery">
     <div className="showroom-rail" ref={rail} aria-label={label} tabIndex={0}>
-      {pieces.map(piece => <ProductCard key={piece.key} piece={piece} onOpen={onOpen}/>)}
+      {pieces.map(piece => <ProductCard key={filterKey+':'+piece.key} piece={piece} onOpen={p=>onOpen(p,pieces)}/>)}
     </div>
     <div className="showroom-controls">
-      <span className="showroom-count">{pieces.length} {pieces[0]?.previewCode ? 'design previews' : 'catalogue views'}</span>
+      <div className="showroom-position">
+        <span className="showroom-count">{bounds.first || 1}–{bounds.last || 1} of {pieces.length} {pieces[0]?.previewCode ? 'designs' : 'catalogue views'}</span>
+        <span className="showroom-progress" ref={progress} aria-hidden="true"><span/></span>
+      </div>
       <div className="showroom-arrows">
         <button disabled={bounds.start} aria-label={'Previous ' + label} onClick={() => move(-1)}><ArrowLeft size={20} strokeWidth={1.4}/></button>
         <button disabled={bounds.end} aria-label={'Next ' + label} onClick={() => move(1)}><ArrowRight size={20} strokeWidth={1.4}/></button>
@@ -92,7 +148,7 @@ export function FeaturedEdit({ filter, setFilter, onOpen }) {
 
 export function EverydayChapter({ onExplore }) {
   return <section className="everyday-chapter" data-scroll aria-labelledby="everyday-heading">
-    <div className="everyday-visual">
+    <div className="everyday-visual" data-visual-reveal>
       <img src={picture('hand.webp')} loading="lazy" alt="Illustrative campaign image of a hand wearing a delicate ring"/>
       <div className="everyday-visual-accent"/>
     </div>
@@ -130,31 +186,18 @@ export function DetailChapter({ onOpen }) {
       <p>Take a closer look. Find a design that feels like you, and ask our team about its details.</p>
       <button className="showroom-link" onClick={()=>onOpen(piece)}>Discover this design <ArrowUpRight size={16}/></button>
     </div>
-    <button className="detail-visual" onClick={()=>onOpen(piece)} aria-label="View this ring design preview">
+    <button className="detail-visual" data-visual-reveal onClick={()=>onOpen(piece)} aria-label="View this ring design preview">
       <img src={picture(piece.image)} loading="lazy" alt={imageAlt(piece)} />
       <span><ArrowUpRight size={24} strokeWidth={1.3}/></span>
     </button>
   </section>;
 }
 
-export function ProductDialog({ piece, onClose }) {
-  const dialog = useRef(null);
-  const [showOriginal, setShowOriginal] = useState(false);
-  useEffect(() => { setShowOriginal(false); }, [piece]);
-  useEffect(() => {
-    if (!piece || !dialog.current) return;
-    const element = dialog.current;
-    const original = document.activeElement;
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow='hidden';
-    if (!element.open) element.showModal();
-    return () => {
-      if (element.open) element.close();
-      document.body.style.overflow=overflow;
-      original?.focus({preventScroll:true});
-    };
-  }, [piece]);
-  if (!piece) return null;
+// Each change of piece mounts a fresh image/copy scene, while the native
+// dialog stays open. Focus restoration and body locking are scoped to opening.
+function ProductScene({ piece }) {
+  const [showOriginal,setShowOriginal] = useState(false);
+  const [zoomed,setZoomed] = useState(false);
   const source = originalFor(piece);
   const refined = Boolean(piece.previewCode);
   const displayed = showOriginal && source ? source : piece;
@@ -162,26 +205,71 @@ export function ProductDialog({ piece, onClose }) {
   const text = refined
     ? 'Hi FERA! I am interested in the ' + piece.name.toLowerCase() + ' shown in the digital showroom (preview ' + piece.previewCode + '). Please confirm the actual design and availability.' + (source ? '\nPossible source reference: ' + source.reference + '\n' + originalLink : '')
     : 'Hi FERA! I am interested in '+(piece.category==='Earrings'?'this earring selection':'this jewellery design')+' (catalogue reference '+piece.reference+'). Could you please confirm availability and share more details?\n'+originalLink;
+  const setImage = original => {setShowOriginal(original);setZoomed(false);};
+  const pan = event => {
+    if (!zoomed || event.pointerType !== 'mouse') return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty('--zoom-x',Math.max(0,Math.min(100,(event.clientX-rect.left)/rect.width*100))+'%');
+    event.currentTarget.style.setProperty('--zoom-y',Math.max(0,Math.min(100,(event.clientY-rect.top)/rect.height*100))+'%');
+  };
+  return <>
+    <div className={'product-dialog-image' + (refined && !showOriginal ? ' refined' : '')}>
+      <div className={'product-image-stage'+(zoomed?' zoomed':'')} onPointerMove={pan}
+        onPointerLeave={event=>{event.currentTarget.style.removeProperty('--zoom-x');event.currentTarget.style.removeProperty('--zoom-y');}}>
+        <div className="product-image-reveal" key={displayed.image}>
+          <img src={picture(displayed.image)} alt={imageAlt(displayed)} decoding="async" />
+        </div>
+        <button className="product-zoom" type="button" aria-pressed={zoomed}
+          aria-label={zoomed?'Reset image zoom':'Inspect jewellery detail'}
+          onClick={()=>setZoomed(value=>!value)}>{zoomed?<ZoomOut size={19}/>:<ZoomIn size={19}/>}</button>
+      </div>
+      {source && <div className="product-image-switch" role="group" aria-label="Compare image">
+        <button aria-pressed={!showOriginal} onClick={()=>setImage(false)}>Refined</button>
+        <button aria-pressed={showOriginal} onClick={()=>setImage(true)}>Possible original</button>
+      </div>}
+    </div>
+    <div className="product-dialog-copy">
+      <p className="product-category">{piece.category}</p>
+      <h2 id="product-title">{piece.name}</h2>
+      <p className="product-ref">{refined ? 'Showroom preview: ' + piece.previewCode : 'Catalogue reference: ' + piece.reference}</p>
+      {refined && <p className="product-note">AI-refined presentation; details may differ from the actual jewellery. {source ? 'A possible source photograph is available for comparison.' : 'Ask FERA to identify the actual design.'}</p>}
+      <p>{piece.category==='Earrings'&&!refined?'Ask our team about the designs in this selection.':'Ask our team about this design, its specifications and current availability.'}</p>
+      <a className="button product-enquire" target="_blank" rel="noreferrer" href={WA+'?text='+encodeURIComponent(text)}><MessageCircle size={18} strokeWidth={1.5}/> Enquire on WhatsApp</a>
+      <a className="showroom-link" href={originalLink} target="_blank" rel="noreferrer">{refined && source ? "View possible source listing" : "View original catalogue"} <ArrowUpRight size={15}/></a>
+    </div>
+  </>;
+}
+
+export function ProductDialog({ selection, onNavigate, onClose }) {
+  const dialog = useRef(null);
+  const lastFocus = useRef(null);
+  const isOpen = Boolean(selection);
+  useLayoutEffect(() => {
+    if (!isOpen || !dialog.current) return;
+    const element = dialog.current;
+    lastFocus.current = document.activeElement;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow='hidden';
+    element.showModal();
+    return () => {
+      if (element.open) element.close();
+      document.body.style.overflow=overflow;
+      if (lastFocus.current?.isConnected) lastFocus.current.focus({preventScroll:true});
+    };
+  }, [isOpen]);
+  if (!selection) return null;
+  const {pieces,index} = selection;
+  const piece = pieces[index];
   return <dialog ref={dialog} className="product-dialog" aria-labelledby="product-title"
     onCancel={e=>{e.preventDefault();onClose();}} onClick={e=>{if(e.target===dialog.current)onClose();}}>
     <div className="product-dialog-inner">
       <button className="product-close" aria-label="Close product details" onClick={onClose} autoFocus><X size={24} strokeWidth={1.5}/></button>
-      <div className={'product-dialog-image' + (refined && !showOriginal ? ' refined' : '')}>
-        <img src={picture(displayed.image)} alt={imageAlt(displayed)}/>
-        {source && <div className="product-image-switch" role="group" aria-label="Compare image">
-          <button aria-pressed={!showOriginal} onClick={()=>setShowOriginal(false)}>Refined</button>
-          <button aria-pressed={showOriginal} onClick={()=>setShowOriginal(true)}>Possible original</button>
-        </div>}
-      </div>
-      <div className="product-dialog-copy">
-        <p className="product-category">{piece.category}</p>
-        <h2 id="product-title">{piece.name}</h2>
-        <p className="product-ref">{refined ? 'Showroom preview: ' + piece.previewCode : 'Catalogue reference: ' + piece.reference}</p>
-        {refined && <p className="product-note">AI-refined presentation; details may differ from the actual jewellery. {source ? 'A possible source photograph is available for comparison.' : 'Ask FERA to identify the actual design.'}</p>}
-        <p>{piece.category==='Earrings'&&!refined?'Ask our team about the designs in this selection.':'Ask our team about this design, its specifications and current availability.'}</p>
-        <a className="button product-enquire" target="_blank" rel="noreferrer" href={WA+'?text='+encodeURIComponent(text)}><MessageCircle size={18} strokeWidth={1.5}/> Enquire on WhatsApp</a>
-        <a className="showroom-link" href={originalLink} target="_blank" rel="noreferrer">{refined && source ? "View possible source listing" : "View original catalogue"} <ArrowUpRight size={15}/></a>
-      </div>
+      <ProductScene key={piece.key} piece={piece}/>
+      {pieces.length>1 && <div className="product-navigation" aria-label="Browse designs">
+        <button type="button" onClick={()=>onNavigate(-1)} disabled={index===0} aria-label="Previous design"><ArrowLeft size={18}/> <span>Previous</span></button>
+        <span className="product-position" aria-live="polite">{index+1} / {pieces.length}</span>
+        <button type="button" onClick={()=>onNavigate(1)} disabled={index===pieces.length-1} aria-label="Next design"><span>Next</span> <ArrowRight size={18}/></button>
+      </div>}
     </div>
   </dialog>;
 }

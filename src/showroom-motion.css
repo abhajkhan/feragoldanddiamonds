@@ -1,0 +1,138 @@
+/* Phase 4.3 — motion should reveal jewellery, not distract from it.
+   Container geometry stays fixed; only inner visual layers animate. */
+.showroom { --reveal-ease: cubic-bezier(.2,.75,.25,1); }
+.showroom-piece[data-motion="pending"] .showroom-photo,
+.showroom-piece[data-motion="pending"] .showroom-caption { opacity: 0; }
+.showroom-piece[data-motion="revealed"] .showroom-photo {
+  animation: showroom-reveal 560ms var(--reveal-ease) var(--card-delay,0ms) both;
+}
+.showroom-piece[data-motion="revealed"] .showroom-caption {
+  animation: showroom-caption-in 370ms var(--reveal-ease) calc(var(--card-delay,0ms) + 95ms) both;
+}
+/* Focus should never land on a visually hidden card. */
+.showroom-piece:focus-visible .showroom-photo,
+.showroom-piece:focus-visible .showroom-caption { opacity: 1; animation: none; }
+@keyframes showroom-reveal {
+  from { opacity:0; transform:translateY(13px); clip-path:inset(5% 0 0); }
+  to { opacity:1; transform:none; clip-path:inset(0); }
+}
+@keyframes showroom-caption-in {
+  from { opacity:0; transform:translateY(7px); }
+  to { opacity:1; transform:none; }
+}
+.showroom-photo::after {
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(115deg,transparent 36%,rgba(255,250,231,.16) 50%,transparent 64%);
+  transform:translateX(-110%); pointer-events:none; opacity:0;
+}
+@media (hover:hover) and (pointer:fine) {
+  .showroom-piece:hover .showroom-photo::after { animation: photo-glance 850ms ease-out both; }
+  .showroom-piece:hover .showroom-photo-action { transform:translate(-3px,-3px); }
+}
+@keyframes photo-glance {
+  0% {transform:translateX(-110%);opacity:0}
+  20%,65% {opacity:1}
+  100% {transform:translateX(110%);opacity:0}
+}
+.showroom-piece:active .showroom-photo-action,
+.showroom-arrows button:not(:disabled):active,
+.product-navigation button:not(:disabled):active { transform:scale(.94); }
+.showroom-photo-action { transition:transform 240ms var(--reveal-ease),background-color 180ms ease; }
+.showroom-caption small svg { transition:transform 200ms ease; }
+.showroom-piece:hover .showroom-caption small svg { transform:translate(2px,-2px); }
+.showroom-filters button { position:relative; border-bottom-color:transparent; }
+.showroom-filters button.active { border-bottom-color:transparent; }
+.showroom-filters button::after {
+  content:"";position:absolute;height:2px;width:100%;bottom:-2px;left:0;
+  background:#aa794a;transform:scaleX(0);transform-origin:left;
+  transition:transform 260ms var(--reveal-ease);
+}
+.showroom-filters button.active::after { transform:scaleX(1); }
+.showroom-position { display:flex;align-items:center;gap:16px;min-width:0;flex:1; }
+.showroom-count { white-space:nowrap;font-variant-numeric:tabular-nums; }
+.showroom-progress {
+  --rail-position:0%;--rail-coverage:10%;
+  display:block;position:relative;width:min(200px,30%);height:2px;
+  background:currentColor; background:color-mix(in srgb,currentColor 15%,transparent);
+}
+.showroom-progress > span {
+  position:absolute;left:var(--rail-position);width:var(--rail-coverage);
+  height:100%;background:#aa794a;
+}
+.showroom-occasion .showroom-progress > span { background:#d5b383; }
+.showroom-arrows button { transition:background-color 220ms,color 220ms,transform 140ms; }
+.showroom-rail:focus-visible,.showroom-piece:focus-visible,.product-zoom:focus-visible,
+.product-navigation button:focus-visible {outline:2px solid #b38b5e;outline-offset:3px;}
+
+/* Editorial chapters: one curtain reveal, then the existing gentle scroll drift. */
+[data-visual-reveal]::after {
+  content:"";position:absolute;inset:0;z-index:1;background:#e8cdb6;
+  pointer-events:none;transform:scaleX(0);transform-origin:right;
+}
+.detail-visual[data-visual-reveal]::after {background:#1a0912}
+.motion-ready [data-visual-reveal]:not(.visible)::after {transform:scaleX(1)}
+.motion-ready [data-visual-reveal].visible::after {transition:transform 800ms cubic-bezier(.72,0,.18,1);transform:scaleX(0)}
+[data-visual-reveal]:focus-visible::after {transform:scaleX(0)!important;transition:none!important}
+
+/* Immersive product viewer: native dialog stays mounted during browsing. */
+.product-dialog { animation: showroom-dialog-in 330ms cubic-bezier(.2,.8,.2,1) both; }
+.product-dialog::backdrop { animation: showroom-backdrop-in 240ms ease both; }
+@keyframes showroom-dialog-in {
+  from {opacity:0;transform:translateY(16px) scale(.985)}
+  to {opacity:1;transform:none}
+}
+@keyframes showroom-backdrop-in {from {opacity:0} to {opacity:1}}
+.product-dialog-image {padding:0;min-width:0;overflow:hidden;}
+.product-image-stage {
+  width:100%;aspect-ratio:4/5;max-height:min(70svh,650px);
+  position:relative;overflow:hidden;display:grid;place-items:center;
+  --zoom-x:50%;--zoom-y:50%;
+}
+.product-image-reveal {position:absolute;inset:0;overflow:hidden;animation: viewer-photo-in 430ms cubic-bezier(.2,.75,.25,1) both;}
+.product-image-reveal img {
+  display:block;width:100%;height:100%;max-height:none;object-fit:contain;
+  transform-origin:var(--zoom-x,50%) var(--zoom-y,50%);
+  transition:transform 420ms cubic-bezier(.2,.75,.25,1);
+}
+.product-image-stage.zoomed .product-image-reveal img {transform:scale(1.65)}
+@keyframes viewer-photo-in {from {opacity:.15;transform:scale(1.035)} to {opacity:1;transform:none}}
+.product-zoom {
+  position:absolute;top:12px;left:12px;z-index:2;width:44px;height:44px;
+  border:1px solid #583a4a55;background:#f4e8da;color:#3c1729;
+  display:grid;place-items:center;cursor:pointer;border-radius:0;
+  transition:background 180ms,color 180ms;
+}
+.product-zoom[aria-pressed=true] {background:#552038;color:#fff5e9}
+.product-dialog-copy {animation:viewer-copy-in 400ms cubic-bezier(.2,.75,.25,1) both;}
+@keyframes viewer-copy-in {from {opacity:0;transform:translateY(10px)} to {opacity:1;transform:none}}
+.product-position {font-size:11px;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.product-navigation {
+  grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border-top:1px solid #b3947d55;padding:10px 18px;background:#f4e8da;
+}
+.product-navigation button {
+  font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:8px 10px;border:0;background:none;color:#3c1729;
+  font-size:11px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;
+  transition:transform 160ms,color 180ms;
+}
+.product-navigation button:disabled {opacity:.4;cursor:default}
+.product-image-switch {z-index:2}
+@media(max-width:600px) {
+  .showroom-position {gap:10px}
+  .showroom-progress {width:clamp(38px,19vw,85px)}
+  .product-dialog-image {max-height:none;min-height:0}
+  .product-image-stage {max-height:42svh}
+  .product-zoom {width:40px;height:40px;top:8px;left:8px}
+  .product-navigation {padding:5px 11px}
+  .product-navigation button {font-size:10px}
+  .product-dialog-copy {padding-top:23px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .showroom-piece[data-motion] .showroom-photo,
+  .showroom-piece[data-motion] .showroom-caption {animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important}
+  .showroom-photo::after,.motion-ready [data-visual-reveal]::after {animation:none!important;transition:none!important;opacity:0!important;transform:none!important}
+  .showroom-photo-action,.showroom-caption small svg,.showroom-filters button::after,.showroom-arrows button,
+  .product-dialog,.product-dialog::backdrop,.product-image-reveal,.product-dialog-copy,
+  .product-image-reveal img,.product-navigation button,.product-zoom {animation:none!important;transition:none!important}
+}

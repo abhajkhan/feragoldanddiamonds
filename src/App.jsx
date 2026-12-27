@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, MapPin, Menu, X, MessageCircle, Camera, Phone } from 'lucide-react';
 import './styles.css';
 import { FeaturedEdit, EverydayChapter, OccasionEdit, DetailChapter, ProductDialog } from './Showroom';
+import { adjacentIndex } from './showroomMotion';
 
 const A = '/assets/';
 const SHOP = 'https://www.feragoldanddiamonds.com';
@@ -49,11 +50,12 @@ function useMotion(rootRef) {
   useEffect(() => {
     const root = rootRef.current;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const scrollScenes = root.querySelectorAll('[data-scroll]');
     let raf = 0;
     const update = () => {
       raf = 0;
       const vh = window.innerHeight;
-      root.querySelectorAll('[data-scroll]').forEach(el => {
+      scrollScenes.forEach(el => {
         const rect = el.getBoundingClientRect();
         const start = vh * 0.88;
         const progress = Math.max(0, Math.min(1, (start - rect.top) / (rect.height + vh * 0.55)));
@@ -63,20 +65,26 @@ function useMotion(rootRef) {
       hero?.style.setProperty('--hero-p', reduced.matches ? '0' : (Math.min(1, Math.max(0, window.scrollY / hero.offsetHeight))).toFixed(3));
     };
     const request = () => { if (!raf) raf = requestAnimationFrame(update); };
-    const observer = new IntersectionObserver(entries => entries.forEach(e => {
+    const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
-    }), { threshold: 0.12, rootMargin:'0px 0px -20px 0px' });
-    root.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
-    root.classList.add('motion-ready');
+    }), { threshold: 0.12, rootMargin:'0px 0px -20px 0px' }) : null;
+    if (observer) {
+      root.querySelectorAll('[data-reveal], [data-visual-reveal]').forEach(el => observer.observe(el));
+      root.classList.add('motion-ready');
+    }
     window.addEventListener('scroll', request, {passive:true}); window.addEventListener('resize', request); reduced.addEventListener('change', request); update();
-    return () => {observer.disconnect();cancelAnimationFrame(raf);window.removeEventListener('scroll', request);window.removeEventListener('resize', request);reduced.removeEventListener('change', request);};
+    return () => {observer?.disconnect();root.classList.remove('motion-ready');cancelAnimationFrame(raf);window.removeEventListener('scroll', request);window.removeEventListener('resize', request);reduced.removeEventListener('change', request);};
   }, [rootRef]);
 }
 
 export default function App() {
   const root = useRef(null);
   const [filter, setFilter] = useState('All pieces');
-  const [selectedPiece, setSelectedPiece] = useState(null);
+  const [selection, setSelection] = useState(null);
+  const openPiece = (piece, pieces = [piece]) => setSelection({pieces, index: Math.max(0, pieces.findIndex(p=>p.key===piece.key))});
+  const navigatePiece = delta => setSelection(current => current && ({
+    ...current, index: adjacentIndex(current.index, delta, current.pieces.length),
+  }));
   useMotion(root);
   return <div ref={root}>
     <a className="skip-link" href="#main">Skip to content</a>
@@ -132,10 +140,10 @@ export default function App() {
         <a className="view-all" href={SHOP + '/collections'} target="_blank" rel="noreferrer">View all collections <ArrowUpRight size={16}/></a>
       </section>
 
-      <FeaturedEdit filter={filter} setFilter={setFilter} onOpen={setSelectedPiece}/>
+      <FeaturedEdit filter={filter} setFilter={setFilter} onOpen={openPiece}/>
       <EverydayChapter onExplore={()=>setFilter('All pieces')}/>
-      <OccasionEdit onOpen={setSelectedPiece}/>
-      <DetailChapter onOpen={setSelectedPiece}/>
+      <OccasionEdit onOpen={openPiece}/>
+      <DetailChapter onOpen={openPiece}/>
 
       <section className="visit" id="visit" data-scroll aria-labelledby="visit-heading">
         <div className="visit-bg" />
@@ -159,6 +167,6 @@ export default function App() {
         <a href={WA} target="_blank" rel="noreferrer" aria-label="WhatsApp"><MessageCircle size={20} strokeWidth={1.5}/></a>
       </div>
     </footer>
-    <ProductDialog piece={selectedPiece} onClose={()=>setSelectedPiece(null)}/>
+    <ProductDialog selection={selection} onNavigate={navigatePiece} onClose={()=>setSelection(null)}/>
   </div>;
 }
