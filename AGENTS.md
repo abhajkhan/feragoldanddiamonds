@@ -25,3 +25,8 @@ Keep collection transitions and the product viewer purposeful, restrained and re
 
 ## Mobile review (after Phase 4.3)
 The mobile screenshots showed rectangular logo backgrounds and an awkward signature headline/long empty scrolling area. Use the existing logo artwork with actual transparent background rather than screen blending; protect serif ascenders and descenders during hero entry. On phones, fit the signature photograph within the available width, group its heading as “Made to be” / “lived in.”, and remove the long sticky runway. Preserve the desktop composition and reduced-motion behavior.
+
+## Digital showroom plan (2027-01-02)
+Before showroom, admin, catalogue or API work, read `docs/PROGRESS.md` and `docs/PLAN.md`. Do not implement the plan until its status says APPROVED. Update `docs/PROGRESS.md` before ending each session, and record changed decisions in `docs/PLAN.md`.
+
+Owner decisions that replace earlier guidance: show only refined photographs and remove the Refined/Original switch; show a shop-entered approximate rounded price, weight, details and description for every product, with one common gold-rate disclaimer; keep the homepage and add a dedicated collections page. Never invent prices, weights or specifications.
