@@ -95,8 +95,9 @@ Hero, mobile layout, story, signature and visit sections are unchanged.
 - **Security:** password stored only as a hash in an environment variable; signed, HttpOnly, Secure, SameSite cookie; login rate limit; origin check on writes; server-side validation of input and image type.
 - **Photos:** the browser shrinks the photo before upload, keeping it under Vercel's 4.5 MB default request limit. The server strips metadata and creates 480px and 960px WebP files.
 - **Services:** Blob store `fera-showroom` (public, Mumbai `bom1`) and Neon database `fera-showroom-db` (Singapore). Both connect only to the Vercel project `fera-experience-preview`. Functions should run in Singapore (`sin1`), near the database.
-- **Environment variables:** `DATABASE_URL`, `BLOB_STORE_ID`, `VERCEL_OIDC_TOKEN` (short-lived Blob login, supplied by Vercel), `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`. Never committed.
-- **Local development:** uses the separate `fera_dev` database and the `dev/` folder in Blob. Load `.env.local` first, then `.env.development.local`, which points `DATABASE_URL` at `fera_dev`. Refresh an expired Blob login with `npx vercel@latest env pull .env.local --environment development`; this also adds `.env*` to `.gitignore`, which should be undone so `.env.example` stays trackable.
+- **Environment variables:** `DATABASE_URL`, `BLOB_STORE_ID`, `BLOB_READ_WRITE_TOKEN`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`. Never committed.
+- **Blob login:** pass `token: process.env.BLOB_READ_WRITE_TOKEN` explicitly to every Blob SDK call. Otherwise the SDK prefers Vercel's short-lived OIDC login, which this store rejects in Development.
+- **Local development:** uses the separate `fera_dev` database and the `dev/` folder in Blob. Load `.env.local` first, then `.env.development.local`, which points `DATABASE_URL` at `fera_dev`. Refresh credentials with `npx vercel@latest env pull .env.local --environment development`; this also adds `.env*` to `.gitignore`, which should be undone so `.env.example` stays trackable.
 - **Sites and standalone builds:** these cannot run the Vercel API, so they use the bundled refined catalogue, without prices. The protected files named in `AGENTS.md` stay unchanged.
 - **Link previews:** product links need server-generated titles and images for WhatsApp previews; done in phase 6.
 
