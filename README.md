@@ -12,6 +12,14 @@ npm run build
 npm run test:sites
 ```
 
+Database work needs the two local environment files described in `.env.example`:
+```sh
+npm run db:status    # list pending migrations on fera_dev
+npm run db:migrate   # apply them to fera_dev
+npm run test:db      # test the schema in a temporary area of fera_dev
+```
+Add `-- --production` to the first two commands to target the production database.
+
 `npm run build` produces the static client in `dist/client` and the associated Sites worker packaging. `node scripts/export-standalone.mjs /path/to/preview.html` exports a single self-contained HTML file after building.
 
 ## What is included

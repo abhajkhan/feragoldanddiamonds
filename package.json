@@ -9,11 +9,15 @@
     "preview": "vite preview",
     "test:sites": "node --test tests/sites-worker.test.mjs",
     "test:catalog": "node --test tests/refined-catalog.test.mjs",
-    "test:motion": "node --test tests/showroom-motion.test.mjs"
+    "test:motion": "node --test tests/showroom-motion.test.mjs",
+    "db:migrate": "node scripts/migrate.mjs",
+    "db:status": "node scripts/migrate.mjs --status",
+    "test:db": "node --test tests/database.test.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "5.0.4",
     "lucide-react": "^1.96.0",
+    "pg": "^8.23.1",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "vite": "6.4.6"

@@ -89,7 +89,7 @@ Hero, mobile layout, story, signature and visit sections are unchanged.
 **Disclaimer:** "Prices are approximate and rounded. Gold rates change daily, so the final price may vary with the day's rate, exact weight, making charges and taxes. Please contact FERA for today's price."
 
 ## 5. Technical design
-- **Tables:** `categories`, `products`, `product_images`, `settings` (disclaimer), `login_attempts`. SQL migrations live in `db/migrations/`.
+- **Tables:** `categories`, `products`, `product_images`, `settings` (disclaimer), `login_attempts`. SQL migrations live in `db/migrations/`; applied files are never edited, only added to. The driver is `pg`. Publishing rules P6 and P7 are also enforced by the database.
 - **Public API:** `GET /api/products` and `GET /api/products/<slug>` return published products only. Responses are cached briefly, so edits may take about a minute to appear.
 - **Admin API:** login, logout, product create/update/delete, bulk price adjustment, categories, photo upload and settings. Every request checks the session on the server.
 - **Security:** password stored only as a hash in an environment variable; signed, HttpOnly, Secure, SameSite cookie; login rate limit; origin check on writes; server-side validation of input and image type.
