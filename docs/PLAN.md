@@ -92,7 +92,10 @@ Hero, mobile layout, story, signature and visit sections are unchanged.
 - **Tables:** `categories`, `products`, `product_images`, `settings` (disclaimer), `login_attempts`. SQL migrations live in `db/migrations/`; applied files are never edited, only added to. The driver is `pg`. Publishing rules P6 and P7 are also enforced by the database.
 - **Public API:** `GET /api/products` and `GET /api/products/<slug>` return published products only. Responses are cached briefly, so edits may take about a minute to appear.
 - **Admin API:** login, logout, product create/update/delete, bulk price adjustment, categories, photo upload and settings. Every request checks the session on the server.
+- **API structure:** one Vercel Function, `api/index.js`, receives every `/api/*` request; routes are listed in `server/app.js`. Every `/api/admin` path needs a session and every write needs a matching origin unless the router says otherwise.
 - **Security:** password stored only as a hash in an environment variable; signed, HttpOnly, Secure, SameSite cookie; login rate limit; origin check on writes; server-side validation of input and image type.
+- **Sessions:** last 12 hours and are not stored in the database. Logging out clears the cookie on that device; changing the password or `SESSION_SECRET` ends every session.
+- **Login limits:** 5 wrong passwords per visitor or 100 in total within 15 minutes.
 - **Photos:** the browser shrinks the photo before upload, keeping it under Vercel's 4.5 MB default request limit. The server strips metadata and creates 480px and 960px WebP files.
 - **Services:** Blob store `fera-showroom` (public, Mumbai `bom1`) and Neon database `fera-showroom-db` (Singapore). Both connect only to the Vercel project `fera-experience-preview`. Functions should run in Singapore (`sin1`), near the database.
 - **Environment variables:** `DATABASE_URL`, `BLOB_STORE_ID`, `BLOB_READ_WRITE_TOKEN`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`. Never committed.

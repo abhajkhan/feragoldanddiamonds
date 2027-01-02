@@ -12,9 +12,12 @@
     "test:motion": "node --test tests/showroom-motion.test.mjs",
     "db:migrate": "node scripts/migrate.mjs",
     "db:status": "node scripts/migrate.mjs --status",
-    "test:db": "node --test tests/database.test.mjs"
+    "test:db": "node --test tests/database.test.mjs",
+    "test:admin": "node --test tests/admin-login.test.mjs",
+    "admin:password": "node scripts/set-admin-password.mjs"
   },
   "dependencies": {
+    "@vercel/functions": "^4.0.10",
     "@vitejs/plugin-react": "5.0.4",
     "lucide-react": "^1.96.0",
     "pg": "^8.23.1",

@@ -20,6 +20,13 @@ npm run test:db      # test the schema in a temporary area of fera_dev
 ```
 Add `-- --production` to the first two commands to target the production database.
 
+`npm run dev` also serves the API in `api/` and `server/`, using `fera_dev`. Admin login:
+```sh
+npm run admin:password              # set the local admin password
+npm run admin:password -- --vercel  # print the two values to add in Vercel
+npm run test:admin                  # test login, sessions and rate limiting
+```
+
 `npm run build` produces the static client in `dist/client` and the associated Sites worker packaging. `node scripts/export-standalone.mjs /path/to/preview.html` exports a single self-contained HTML file after building.
 
 ## What is included

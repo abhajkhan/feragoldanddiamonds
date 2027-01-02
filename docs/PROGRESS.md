@@ -3,9 +3,9 @@
 Read this first in every session, then [PLAN.md](PLAN.md). Update it before ending a session.
 
 ## Now
-- **Phase:** 1, foundation (1a done)
-- **Next step:** task 1b, admin login, sessions and rate limiting
-- **Waiting on the owner:** an admin password for 1b.
+- **Phase:** 1, foundation (1a and 1b done)
+- **Next step:** task 1c, public product API (published products only)
+- **Waiting on the owner:** choose the admin password by running `npm run admin:password` in a terminal. Not needed for 1c.
 
 ## Working method
 Each task gets its own new chat. Start by reading this file and the plan, do one task, test it, update this file, then commit.
@@ -14,7 +14,7 @@ Each task gets its own new chat. Start by reading this file and the plan, do one
 - [x] 0. Plan approved (2027-01-02)
 - [ ] 1. Foundation: database, storage, login, API
   - [x] 1a. Database schema, migrations and local development setup
-  - [ ] 1b. Admin login, sessions and rate limiting
+  - [x] 1b. Admin login, sessions and rate limiting
   - [ ] 1c. Public product API (published products only)
   - [ ] 1d. Admin API: products, categories, settings, bulk prices
   - [ ] 1e. Photo upload and WebP conversion
@@ -30,10 +30,22 @@ When a phase starts, list its tasks here as checkboxes.
 - [x] New Blob store connected to the preview project
 - [x] Blob access working from local development
 - [x] Neon database connected to the preview project
-- [ ] Admin password chosen
+- [ ] Admin password set locally (`npm run admin:password`)
+- [ ] `ADMIN_PASSWORD_HASH` and `SESSION_SECRET` added in Vercel (`npm run admin:password -- --vercel`), before the first deployment that uses the API
 
 ## Session log
 Newest first: what changed, what was tested, what is next.
+
+### 2027-01-02, task 1b
+- Added login, logout and session status at `/api/admin/login`, `/logout` and `/session`, with rate limiting. Details are in PLAN.md section 5.
+- `npm run dev` now serves the API with `fera_dev`, and refuses to start it with any other database.
+- Added `npm run admin:password`, so the password itself is never stored or shared.
+- `vercel.json` now sends `/api/*` to the one function and sets the region to Singapore.
+- Tested: 18 login tests (`npm run test:admin`), a login through the dev server with a temporary password (since removed), the build, and the database, Sites, catalogue and motion tests.
+- Not yet tested: the API on a Vercel deployment, including the `/api/*` rewrite and region.
+- The login cookie needs HTTPS or `localhost`, so a phone cannot log in through the computer's network address. Use a preview deployment for phone testing.
+- For 1c and 1d: add routes in `server/app.js`; it matches exact paths only, so `/api/products/<slug>` needs parameter support. `json()` sends `no-store` by default; pass a `cache-control` header for public responses.
+- Next: task 1c.
 
 ### 2027-01-02, task 1a
 - Added the schema and default content in `db/migrations/`, a migration runner (`npm run db:status`, `npm run db:migrate`), `.env.example` and the `pg` driver.
